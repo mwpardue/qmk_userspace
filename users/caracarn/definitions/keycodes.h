@@ -64,7 +64,7 @@ enum {
     SM_SWIT, TG_OS, ADJ_LYR, MT_STTI, MT_DTTI, MT_MTTI,
     MT_GTTI, MT_SGTI, MT_STTD, MT_DTTD, MT_MTTD, MT_GTTD,
     MT_SGTD, TT_CHEK, GMG_CW, SXCASE, M_EXIT, M_ARROW, MEH_ESC,
-    UNDO, REDO, HTTPS, SM_BRK,
+    UNDO, REDO, HTTPS, SM_BRK, GH_PR, GH_IS,
 #endif
 
 #ifdef SELECT_WORD_ENABLE
@@ -223,6 +223,7 @@ enum {
 #define MEH_BSL MEH_T(KC_BSLS)
 #define MEH_XCS MEH_T(KC_F23)
 #define MEH_RET MEH_T(KC_ENTER)
+#define GUI_RET GUI_T(KC_ENTER)
 #define MEH_LDR MEH_T(KC_F14)
 #define SFT_BSL RSFT_T(KC_BSLS)
 #define SFT_XCS LSFT_T(KC_F23)
@@ -230,6 +231,7 @@ enum {
 #define SFT_ESC LSFT_T(KC_ESC)
 #define SFT_BSP LSFT_T(KC_BSPC)
 #define SFT_QUO RSFT_T(KC_QUOT)
+#define ALT_QUO RALT_T(KC_QUOT)
 #define CTL_ESC LCTL_T(KC_ESC)
 #define CTL_QUO RCTL_T(KC_QUOT)
 #define NUM_ESC LT(_NUMPAD, KC_ESC)
@@ -240,4 +242,4 @@ enum {
 #define GUI_BSL LGUI_T(KC_BSLS)
 #define SFT_LPR LSFT_T(KC_LPRN)
 #define GUI_RPR LGUI_T(KC_RPRN)
-
+#define SM_PP OSL(_VIM)

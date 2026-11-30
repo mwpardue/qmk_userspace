@@ -106,7 +106,6 @@ process_record_result_t process_smart_thumb_keys(uint16_t keycode, keyrecord_t *
         case SFT_XCS:
         case GUI_XCS:
         case APP_XCS:
-        case NUM_XCS:
             if (record->event.pressed) {
                 if (record->tap.count > 0) {
                     if (isCtrl || host_keyboard_led_state().caps_lock) {
@@ -129,6 +128,41 @@ process_record_result_t process_smart_thumb_keys(uint16_t keycode, keyrecord_t *
 
                     enable_xcase();
                     dprintln("enable_xcase");
+                    return PROCESS_RECORD_RETURN_FALSE;
+                }
+            return PROCESS_RECORD_CONTINUE;
+            }
+            break;
+
+        case NUM_XCS:
+            if (record->event.pressed) {
+                if (record->tap.count > 0) {
+                    if (isCtrl) {
+                        tap_code16(KC_CAPS);
+                        dprintln("Enabled caps_lock");
+                    } else if (host_keyboard_led_state().caps_lock || is_xcase() || is_caps_word_on()) {
+                        if (host_keyboard_led_state().caps_lock) {
+                            tap_code16(KC_CAPS);
+                            dprintln("Disabled caps_lock");
+                        }
+                        if (is_xcase()) {
+                            disable_xcase();
+                            dprintln("Disabled xcase");
+                        }
+                        if (is_caps_word_on()) {
+                            caps_word_off();
+                            dprintln("Disabled caps_word");
+                        }
+                    } else {
+                        if (isAlt) {
+                            enable_xcase();
+                            dprintln("Enabled xcase");
+                        }
+                        if (isShift || !isAlt) {
+                            caps_word_on();
+                            dprintln("Enabled caps_word");
+                        }
+                    }
                     return PROCESS_RECORD_RETURN_FALSE;
                 }
             return PROCESS_RECORD_CONTINUE;

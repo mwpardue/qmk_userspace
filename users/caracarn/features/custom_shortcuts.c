@@ -570,6 +570,22 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
             }
             break;
 
+        case GH_PR:
+            if (record->event.pressed) {
+                send_string_with_delay("PR#", MACRO_TIMER);
+                return PROCESS_RECORD_RETURN_FALSE;
+            }
+            return PROCESS_RECORD_RETURN_FALSE;
+            break;
+
+        case GH_IS:
+            if (record->event.pressed) {
+                send_string_with_delay("I#", MACRO_TIMER);
+                return PROCESS_RECORD_RETURN_FALSE;
+            }
+            return PROCESS_RECORD_RETURN_FALSE;
+            break;
+
     }
     return PROCESS_RECORD_CONTINUE;
 }
