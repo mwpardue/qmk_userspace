@@ -180,8 +180,8 @@ bool get_permissive_hold_result(uint16_t keycode) {
         case RHM_SCN:
         case LQM_S:
         case NUM_Z:
-        // case LHM_D:
-        // case RHM_K:
+        case LHM_D:
+        case RHM_K:
         case LSM_A:
         case RSM_SCN:
         case SFT_Z:
@@ -230,8 +230,12 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_
             case RHM_K:
             case SFT_Z:
             case SFT_QUE:
-                if (prev_keycode == CA_Z || prev_keycode == LIR_THM) return 0;
-                return get_custom_tapping_term(user_config.tapping_term.shift_gqt);
+                if (prev_keycode == CA_Z || prev_keycode == LIR_THM) {
+                    dprintln("[TAP_FLOW_CUSTOM] get_flow_tap_term->prev_keycode =  CA_Z or LIR_THM case");
+                    return 0;
+                } else {
+                    return get_custom_tapping_term(user_config.tapping_term.shift_gqt);
+                }
 
             case LIR_THM:
                 dprintln("get_tap_flow triggered, LIR_THM case");
@@ -298,11 +302,12 @@ bool get_chordal_hold(uint16_t tap_hold_keycode, keyrecord_t* tap_hold_record,
                 return true;
             }
             break;
-        // case VIM_X:
-        //     if ((other_keycode == KC_B) || (other_keycode == KC_V)) {
-        //         return true;
-        //     }
-        //     break;
+        case LQM_S:
+            // Fast "s " rolls nest Space inside S; settle as a tap, never Alt+Space.
+            if (other_keycode == LIR_THM) {
+                return false;
+            }
+            break;
     }
     // Otherwise defer to the opposite hands rule.
     return get_chordal_hold_default(tap_hold_record, other_record);

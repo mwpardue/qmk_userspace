@@ -36,12 +36,14 @@ process_record_result_t process_smart_thumb_keys(uint16_t keycode, keyrecord_t *
 
     switch (keycode) {
         case GLOL_THM:
+        case CLOL_THM:
         case CLIL_THM:
         case MEH_ESC:
         case VIM_ESC:
         case SFT_ESC:
         case APP_ESC:
         case CTL_ESC:
+        case GUI_ESC:
         case CA_ESC:
         case NUM_ESC:
             if (record->event.pressed) {
@@ -66,7 +68,6 @@ process_record_result_t process_smart_thumb_keys(uint16_t keycode, keyrecord_t *
             }
             break;
 
-        case CLOL_THM:
         case CLOR_THM:
             if (record->event.pressed) {
                 if (record->tap.count > 0) {
