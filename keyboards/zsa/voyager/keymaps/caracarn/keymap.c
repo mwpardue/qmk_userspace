@@ -214,42 +214,42 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 ),
 
 [_NAVIGATION] = LAYOUT(
-    _______, _______, _______, TD_SSFL, TD_SNIP, SS_WIN,                                            _______, _______, _______, _______, _______, KC_VOLU,
-    KC_TAB,  APP_L,   MON_L,   MON_U,   MON_R,   APP_R,    		                                    _______, SELWBAK, SELWORD, _______, _______, KC_VOLD,
-    KC_BSPC, OSMLCTL, OSMLALT, OSMLSFT, OSMLGUI, _______,                                           KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, XCASE,   KC_MUTE,
-    QK_LLCK, TAB_DWN, TAB_UP,  TD_COPY, TD_PAST, _______,                                           KC_HOME, KC_PGDN, KC_PGUP, KC_END,  _______, _______,
-                                                          _______, _______,      _______, KC_SPC
     // _______, _______, _______, TD_SSFL, TD_SNIP, SS_WIN,                                            _______, _______, _______, _______, _______, KC_VOLU,
     // KC_TAB,  APP_L,   MON_L,   MON_U,   MON_R,   APP_R,    		                                    _______, SELWBAK, SELWORD, _______, _______, KC_VOLD,
-    // KC_BSPC, CTL_BAK, ALT_FWD, SFT_TUP, GUI_TDN, _______,                                           KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, XCASE,   KC_MUTE,
-    // QK_LLCK, UNDO,    _______, TD_COPY, TD_PAST, _______,                                           KC_END,  KC_PGDN, KC_PGUP, KC_HOME, _______, _______,
+    // KC_BSPC, OSMLCTL, OSMLALT, OSMLSFT, OSMLGUI, _______,                                           KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, XCASE,   KC_MUTE,
+    // QK_LLCK, TAB_DWN, TAB_UP,  TD_COPY, TD_PAST, _______,                                           KC_HOME, KC_PGDN, KC_PGUP, KC_END,  _______, _______,
     //                                                       _______, _______,      _______, KC_SPC
+    _______, _______, _______, TD_SSFL, TD_SNIP, SS_WIN,                                            _______, _______, _______, _______, _______, KC_VOLU,
+    KC_TAB,  APP_L,   MON_L,   MON_U,   MON_R,   APP_R,    		                                    _______, SELWBAK, SELWORD, _______, _______, KC_VOLD,
+    KC_BSPC, CTL_BAK, ALT_FWD, SFT_TUP, GUI_TDN, _______,                                           KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, XCASE,   KC_MUTE,
+    QK_LLCK, TAB_DWN, TAB_UP,  TD_COPY, TD_PAST, _______,                                           KC_END,  KC_PGDN, KC_PGUP, KC_HOME, _______, _______,
+                                                          _______, _______,      _______, KC_SPC
 ),
 
 [_NUMPAD] = LAYOUT(
-  _______, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
-  _______, KC_LBRC, KC_RBRC, KC_LCBR, KC_RCBR, TIPS,                                                KC_EQL,  KC_7,    KC_8,    KC_9,    GH_IS,   GH_PR,
-  _______, OSMLCTL, OSMLALT, OSMLSFT, OSMLGUI, HTTPS,                                               KC_MINS, KC_4,    KC_5,    KC_6,    KC_DOT,  KC_COLN,
-  QK_LLCK, _______, _______, KC_LPRN, KC_RPRN, _______,                                             KC_HASH, KC_1,    KC_2,    KC_3,    KC_SLSH, KC_BSLS,
-                                                        _______, _______,       _______,  KC_0
   // _______, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
-  // _______, KC_GRV,  KC_TILD, KC_LCBR, KC_RCBR, TIPS,                                                KC_EQL,  KC_7,    KC_8,    KC_9,    KC_QUOT, KC_BSLS,
-  // _______, CTL_AT,  ALT_BSL, SFT_LPR, GUI_RPR, HTTPS,                                               KC_MINS, KC_4,    KC_5,    KC_6,    KC_COLN, KC_DOT,
-  // QK_LLCK, KC_LT,   KC_GT,   KC_LBRC, KC_RBRC, _______,                                             KC_HASH, KC_1,    KC_2,    KC_3,    KC_SLSH, _______,
+  // _______, KC_LBRC, KC_RBRC, KC_LCBR, KC_RCBR, TIPS,                                                KC_EQL,  KC_7,    KC_8,    KC_9,    GH_IS,   GH_PR,
+  // _______, OSMLCTL, OSMLALT, OSMLSFT, OSMLGUI, HTTPS,                                               KC_MINS, KC_4,    KC_5,    KC_6,    KC_DOT,  KC_COLN,
+  // QK_LLCK, _______, _______, KC_LPRN, KC_RPRN, _______,                                             KC_HASH, KC_1,    KC_2,    KC_3,    KC_SLSH, KC_BSLS,
   //                                                       _______, _______,       _______,  KC_0
+  _______, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
+  _______, KC_GRV,  KC_TILD, KC_LCBR, KC_RCBR, TIPS,                                                KC_EQL,  KC_7,    KC_8,    KC_9,    KC_QUOT, KC_BSLS,
+  _______, CTL_AT,  ALT_BSL, SFT_LPR, GUI_RPR, HTTPS,                                               KC_MINS, KC_4,    KC_5,    KC_6,    KC_COLN, KC_DOT,
+  QK_LLCK, KC_LT,   KC_GT,   KC_LBRC, KC_RBRC, _______,                                             KC_HASH, KC_1,    KC_2,    KC_3,    KC_SLSH, _______,
+                                                        _______, _______,       _______,  KC_0
 ),
 
 [_SYMBOL] = LAYOUT(
-  KC_F12,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                                               KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
-  _______, KC_LBRC, KC_RBRC, KC_LCBR, KC_RCBR, TIPS,                                                _______, KC_AMPR, KC_ASTR, KC_LPRN, KC_PERC, _______,
-  _______, KC_AT,   _______, KC_LPRN, KC_RPRN, HTTPS,                                               KC_MINS, OSMRGUI, OSMRSFT, OSMRALT, OSMRCTL, KC_DQUO,
-  QK_LLCK, _______, _______, KC_LBRC, KC_RBRC, M_ARROW,                                             KC_EQL,  KC_CIRC, KC_AT,   KC_DLR,  KC_HASH, SM_ANON,
-                                                        KC_SPC, _______,         _______, _______
   // KC_F12,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                                               KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
-  // _______, KC_LBRC, KC_RBRC, KC_LCBR, KC_RCBR, TIPS,                                                _______, KC_AMPR, KC_ASTR, KC_LPRN, _______, _______,
-  // _______, KC_AT,   KC_BSLS, KC_LPRN, KC_RPRN, HTTPS,                                               KC_MINS, KC_DLR,  KC_PERC, KC_CIRC, KC_COLN, KC_DQUO,
-  // QK_LLCK, _______, _______, KC_LBRC, KC_RBRC, KC_PIPE,                                             KC_EQL,  KC_EXLM, KC_AT,   KC_HASH, _______, SM_ANON,
+  // _______, KC_LBRC, KC_RBRC, KC_LCBR, KC_RCBR, TIPS,                                                _______, KC_AMPR, KC_ASTR, KC_LPRN, KC_PERC, _______,
+  // _______, KC_AT,   _______, KC_LPRN, KC_RPRN, HTTPS,                                               KC_MINS, OSMRGUI, OSMRSFT, OSMRALT, OSMRCTL, KC_DQUO,
+  // QK_LLCK, _______, _______, KC_LBRC, KC_RBRC, M_ARROW,                                             KC_EQL,  KC_CIRC, KC_AT,   KC_DLR,  KC_HASH, SM_ANON,
   //                                                       KC_SPC, _______,         _______, _______
+  KC_F12,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                                               KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
+  _______, KC_LBRC, KC_RBRC, KC_LCBR, KC_RCBR, TIPS,                                                _______, KC_AMPR, KC_ASTR, KC_LPRN, _______, _______,
+  _______, KC_AT,   KC_BSLS, KC_LPRN, KC_RPRN, HTTPS,                                               KC_MINS, KC_DLR,  KC_PERC, KC_CIRC, KC_COLN, KC_DQUO,
+  QK_LLCK, _______, _______, KC_LBRC, KC_RBRC, KC_PIPE,                                             KC_EQL,  KC_EXLM, KC_AT,   KC_HASH, _______, SM_ANON,
+                                                        KC_SPC, _______,         _______, _______
 ),
 
 [_VIM] = LAYOUT(
