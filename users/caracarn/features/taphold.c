@@ -26,6 +26,8 @@ uint16_t get_tapping_term_result(uint16_t keycode) {
         case CLIL_THM:
         case GLIL_THM:
         case GLOL_THM:
+        case SLOL_THM:
+        case SLOR_THM:
             return g_tapping_term + 40;
         case OSMLSFT:
         case OSMRSFT:
@@ -41,8 +43,8 @@ uint16_t get_tapping_term_result(uint16_t keycode) {
         case TD_SNIP:
         case LIR_THM:
         case CLOL_THM:
-        case SLOR_THM:
-        case SLOL_THM:
+        // case SLOR_THM:
+        // case SLOL_THM:
         case CLIR_THM:
         case CLOR_THM:
         case MEH_ESC:
@@ -81,6 +83,7 @@ uint16_t get_tapping_term_result(uint16_t keycode) {
         case CTL_ESC:
         case CTL_QUO:
         case MEH_NUM:
+        case CA_TAB:
           return g_tapping_term + 100;
         case LHM_A:
         case LSM_D:

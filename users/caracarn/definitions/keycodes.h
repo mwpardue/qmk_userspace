@@ -123,6 +123,7 @@ enum {
 #define SFT_Z LSFT_T(KC_Z)
 #define SFT_QUE RSFT_T(KC_SLSH)
 #define CA_Z LCA_T(KC_Z)
+#define CA_TAB LCA_T(KC_TAB)
 #define CTL_Z LCTL_T(KC_Z)
 #define CA_X LCA_T(KC_X)
 #define CA_DOT LCA_T(KC_DOT)
