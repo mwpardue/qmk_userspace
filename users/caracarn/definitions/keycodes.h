@@ -219,6 +219,7 @@ enum {
 #define VIM_XCS LT(_VIM, KC_F23)
 #define NUM_XCS LT(_NUMPAD, KC_F23)
 #define APP_XCS LT(_APPSWITCH, KC_F23)
+#define SFT_DEL RSFT_T(KC_DELETE)
 #define VIM_ESC LT(_VIM, KC_ESC)
 #define VIM_BSL LT(_VIM, KC_BSLS)
 #define VIM_TAB LT(_VIM, KC_TAB)
