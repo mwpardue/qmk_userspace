@@ -110,7 +110,7 @@ enum combos {
     CM_HEX,
     CM_FUNC,
     CM_LEAD,
-    CM_PW
+    CM_ESC
 };
 
 
@@ -123,7 +123,7 @@ const uint16_t PROGMEM mnext_combo[]        = {KC_C,        KC_V,               
 const uint16_t PROGMEM hex_combo[]          = {VIM_X,       VIM_DOT,                      COMBO_END};
 const uint16_t PROGMEM function_combo[]     = {KC_GRV,      KC_EQL,                       COMBO_END};
 const uint16_t PROGMEM leader_combo[]       = {KC_COMMA,    VIM_DOT,                      COMBO_END};
-const uint16_t PROGMEM pw_combo[]           = {KC_Q,        KC_W,                         COMBO_END};
+const uint16_t PROGMEM esc_combo[]           = {KC_Q,        KC_W,                         COMBO_END};
 
 combo_t key_combos[] = {
   [CM_CAPS] = COMBO(capsword_combo,     CW_TOGG),
@@ -135,7 +135,7 @@ combo_t key_combos[] = {
   [CM_HEX]  = COMBO(hex_combo,          TOHEX),
   [CM_FUNC] = COMBO(function_combo,     TOFUN),
   [CM_LEAD] = COMBO(leader_combo,       LEADER),
-  [CM_PW]   = COMBO(pw_combo,           SM_PP)
+  [CM_ESC]   = COMBO(esc_combo,         SM_ESC)
 };
 
 bool caps_word_press_user(uint16_t keycode) {
@@ -185,22 +185,22 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 //2
 [_GAMING] = LAYOUT(
-  _______, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
-  _______, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
-  NUM_ESC, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, KC_QUOT,
-  _______, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
-                                                       _______,  SLOL_THM,          SLOR_THM,  _______
-                                                    // NAV/BSPC   SFT/ENT           SFT/ENT  SYM/SPACE
+  SM_ESC,  _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
+  KC_GRV,  _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
+  SFT_TAB, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
+  MEH_RET, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
+                                                       _______,  LOL_THM,            _______,  _______
+                                                    // NAV/BSPC   NUM/ENTER           ENTER   SYM/SPACE
 ),
 
 //4
 [_GAMENUM] = LAYOUT(
   _______, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
-  KC_BSLS, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
-  NUM_TAB, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
-  MEH_RET, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, MEH_RET,
-                                                       _______,  CLOL_THM,        SFT_DEL,  _______
-                                                    // NAV/BSPC  SFT/ESC          SFT/ENT  SYM/SPACE
+  _______, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
+  KC_TAB,  _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, KC_QUOT,
+  VIM_RET, SFT_Z,   CA_X,    _______, _______, _______,                                             _______, _______, _______, CA_DOT,  SFT_QUE, VIM_BSL,
+                                                       _______,  GLOL_THM,          LOR_THM,  _______
+                                                    // NAV/BSPC   NUM/ESC             ENTER  SYM/SPACE
 ),
 
 //3

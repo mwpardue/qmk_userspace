@@ -104,9 +104,9 @@ enum {
 
     // Left Outer Thumb Keys
     #define LOL_THM LT(_NUMPAD, KC_ENTER)
-    #define GLOL_THM LT(_NUMPAD, KC_E)
+    #define GLOL_THM LT(_NUMPAD, KC_TAB)
     #define CLOL_THM LSFT_T(KC_T)
-    #define SLOL_THM LSFT_T(KC_ENTER)
+    #define SLOL_THM LSFT_T(KC_TAB)
 
 // Right thumb keys
 
@@ -190,7 +190,6 @@ enum {
 // Layer-taps
 
 #define NUM_Z LT(_NUMPAD, KC_Z)
-#define NUM_TAB LT(_NUMPAD, KC_TAB)
 #define VIM_QUE LT(_VIM, KC_SLSH)
 #define MON_L LCTL(LALT(KC_H))
 #define MON_R LCTL(LALT(KC_L))

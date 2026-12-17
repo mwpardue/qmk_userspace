@@ -77,7 +77,6 @@ uint16_t get_tapping_term_result(uint16_t keycode) {
         case ALT_BSL:
         case SFT_LPR:
         case GUI_RPR:
-        case NUM_TAB:
         case GUI_XCS:
         case GUI_BSL:
         case CTL_ESC:
