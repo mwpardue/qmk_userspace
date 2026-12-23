@@ -160,6 +160,8 @@ enum {
 #define NUM_PP LT(_NUMPAD, KC_F14)
 #define VIM_PP LT(_VIM, KC_F14)
 #define VIM_X LT(_VIM, KC_X)
+#define CTL_X LCTL_T(KC_X)
+#define CTL_DOT RCTL_T(KC_DOT)
 
 // Right Hand
 #define RSM_SCN RSFT_T(KC_SCLN)
@@ -228,6 +230,8 @@ enum {
 #define MEH_BSL MEH_T(KC_BSLS)
 #define MEH_XCS MEH_T(KC_F23)
 #define MEH_RET MEH_T(KC_ENTER)
+#define CA_BSL LCA_T(KC_BSLS)
+#define CA_RET LCA_T(KC_ENTER)
 #define ALT_RET ALT_T(KC_ENTER)
 #define GUI_RET GUI_T(KC_ENTER)
 #define MEH_LDR MEH_T(KC_F14)

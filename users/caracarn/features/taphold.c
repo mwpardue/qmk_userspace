@@ -68,6 +68,8 @@ uint16_t get_tapping_term_result(uint16_t keycode) {
         case VIM_QUO:
         case VIM_DOT:
         case VIM_X:
+        case CTL_X:
+        case CTL_DOT:
         case SFT_TUP:
         case GUI_TDN:
         case CTL_BAK:

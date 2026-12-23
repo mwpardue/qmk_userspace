@@ -110,7 +110,7 @@ enum combos {
     CM_HEX,
     CM_FUNC,
     CM_LEAD,
-    CM_ESC
+    CM_VIM
 };
 
 
@@ -123,7 +123,7 @@ const uint16_t PROGMEM mnext_combo[]        = {KC_C,        KC_V,               
 const uint16_t PROGMEM hex_combo[]          = {VIM_X,       VIM_DOT,                      COMBO_END};
 const uint16_t PROGMEM function_combo[]     = {KC_GRV,      KC_EQL,                       COMBO_END};
 const uint16_t PROGMEM leader_combo[]       = {KC_COMMA,    VIM_DOT,                      COMBO_END};
-const uint16_t PROGMEM esc_combo[]           = {KC_Q,        KC_W,                         COMBO_END};
+const uint16_t PROGMEM vim_combo[]           = {KC_Q,        KC_W,                         COMBO_END};
 
 combo_t key_combos[] = {
   [CM_CAPS] = COMBO(capsword_combo,     CW_TOGG),
@@ -135,7 +135,7 @@ combo_t key_combos[] = {
   [CM_HEX]  = COMBO(hex_combo,          TOHEX),
   [CM_FUNC] = COMBO(function_combo,     TOFUN),
   [CM_LEAD] = COMBO(leader_combo,       LEADER),
-  [CM_ESC]   = COMBO(esc_combo,         SM_ESC)
+  [CM_VIM]   = COMBO(vim_combo,         OSL(_VIM))
 };
 
 bool caps_word_press_user(uint16_t keycode) {
@@ -187,20 +187,20 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 [_GAMING] = LAYOUT(
   SM_ESC,  _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
   KC_GRV,  _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
-  SFT_TAB, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
-  MEH_RET, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
+  CA_TAB,  _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, CA_QUOT,
+  MEH_RET, SFT_Z,   _______, _______, _______, _______,                                             _______, _______, _______, _______, SFT_QUE, _______,
                                                        _______,  LOL_THM,            _______,  _______
                                                     // NAV/BSPC   NUM/ENTER           ENTER   SYM/SPACE
 ),
 
 //4
 [_GAMENUM] = LAYOUT(
-  _______, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
-  _______, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
-  KC_TAB,  _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, KC_QUOT,
-  VIM_RET, SFT_Z,   CA_X,    _______, _______, _______,                                             _______, _______, _______, CA_DOT,  SFT_QUE, VIM_BSL,
-                                                       _______,  GLOL_THM,          LOR_THM,  _______
-                                                    // NAV/BSPC   NUM/ESC             ENTER  SYM/SPACE
+  SM_ESC,  _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
+  KC_GRV,  _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
+  CTL_TAB, KC_A,    KC_S,    KC_D,    KC_F,    _______,                                             _______, KC_J,    KC_K,    KC_L,    KC_SCLN, CTL_QUO,
+  GUI_RET, SFT_Z,   CA_X,    _______, _______, _______,                                             _______, _______, _______, CA_DOT,  SFT_QUE, GUI_BSL,
+                                                       _______,  LOL_THM,            VIM_RET,  _______
+                                                    // NAV/BSPC   NUM/ENTER           ENTER   SYM/SPACE
 ),
 
 //3
@@ -235,21 +235,21 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   _______, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
   _______, KC_GRV,  KC_TILD, KC_LCBR, KC_RCBR, TIPS,                                                KC_EQL,  KC_7,    KC_8,    KC_9,    GH_IS,   GH_PR,
   _______, CTL_AT,  ALT_BSL, SFT_LPR, GUI_RPR, HTTPS,                                               KC_MINS, KC_4,    KC_5,    KC_6,    KC_DOT,  KC_COLN,
-  QK_LLCK, OS_LCA,  _______, KC_LBRC, KC_RBRC, _______,                                             KC_HASH, KC_1,    KC_2,    KC_3,    KC_SLSH, KC_BSLS,
+  QK_LLCK, _______, OS_LCA,  KC_LBRC, KC_RBRC, _______,                                             KC_HASH, KC_1,    KC_2,    KC_3,    KC_SLSH, KC_BSLS,
                                                         _______, _______,       _______,  KC_0
 ),
 
 [_SYMBOL] = LAYOUT(
-  // KC_F12,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                                               KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
-  // _______, KC_LBRC, KC_RBRC, KC_LCBR, KC_RCBR, TIPS,                                                _______, KC_AMPR, KC_ASTR, KC_LPRN, KC_PERC, _______,
-  // _______, KC_AT,   _______, KC_LPRN, KC_RPRN, HTTPS,                                               KC_MINS, OSMRGUI, OSMRSFT, OSMRALT, OSMRCTL, KC_DQUO,
-  // QK_LLCK, _______, _______, KC_LBRC, KC_RBRC, M_ARROW,                                             KC_EQL,  KC_CIRC, KC_AT,   KC_DLR,  KC_HASH, SM_ANON,
-  //                                                       KC_SPC, _______,         _______, _______
   KC_F12,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                                               KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
-  _______, KC_GRV,  KC_TILD, KC_LCBR, KC_RCBR, TIPS,                                                _______, KC_AMPR, KC_ASTR, KC_LPRN, _______, _______,
-  _______, KC_AT,   KC_BSLS, KC_LPRN, KC_RPRN, HTTPS,                                               KC_MINS, KC_DLR,  KC_PERC, KC_CIRC, KC_COLN, KC_DQUO,
-  QK_LLCK, _______, _______, KC_LBRC, KC_RBRC, KC_PIPE,                                             KC_EQL,  KC_EXLM, KC_AT,   KC_HASH, _______, SM_ANON,
+  _______, KC_LBRC, KC_RBRC, KC_LCBR, KC_RCBR, TIPS,                                                _______, KC_AMPR, KC_ASTR, KC_LPRN, KC_PERC, _______,
+  XCASE,   KC_AT,   _______, KC_LPRN, KC_RPRN, HTTPS,                                               KC_MINS, OSMRGUI, OSMRSFT, OSMRALT, OSMRCTL, KC_DQUO,
+  QK_LLCK, _______, _______, KC_LBRC, KC_RBRC, M_ARROW,                                             KC_EQL,  KC_CIRC, KC_AT,   KC_DLR,  KC_HASH, SM_ANON,
                                                         KC_SPC, _______,         _______, _______
+  // KC_F12,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                                               KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
+  // _______, KC_GRV,  KC_TILD, KC_LCBR, KC_RCBR, TIPS,                                                _______, KC_AMPR, KC_ASTR, KC_LPRN, _______, _______,
+  // _______, KC_AT,   KC_BSLS, KC_LPRN, KC_RPRN, HTTPS,                                               KC_MINS, KC_DLR,  KC_PERC, KC_CIRC, KC_COLN, KC_DQUO,
+  // QK_LLCK, _______, _______, KC_LBRC, KC_RBRC, KC_PIPE,                                             KC_EQL,  KC_EXLM, KC_AT,   KC_HASH, _______, SM_ANON,
+  //                                                       KC_SPC, _______,         _______, _______
 ),
 
 [_VIM] = LAYOUT(
