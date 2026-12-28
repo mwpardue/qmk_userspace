@@ -102,7 +102,6 @@ bool terminate_case_modes(uint16_t keycode, const keyrecord_t *record) {
 
 enum combos {
     CM_CAPS,
-    CM_CPS2,
     CM_MLG2,
     CM_PREV,
     CM_PLAY,
@@ -113,7 +112,6 @@ enum combos {
 
 
 const uint16_t PROGMEM capsword_combo[]     = {LHM_D,       RHM_K,                        COMBO_END};
-const uint16_t PROGMEM capsword2_combo[]    = {SFT_Z,       SFT_QUE,                      COMBO_END};
 const uint16_t PROGMEM mtlogin2_combo[]     = {LIL_THM,     LQM_S,     LHM_D,             COMBO_END};
 const uint16_t PROGMEM mprev_combo[]        = {KC_X,        KC_C,                         COMBO_END};
 const uint16_t PROGMEM play_combo[]         = {KC_X,        KC_C,      KC_V,              COMBO_END};
@@ -123,7 +121,6 @@ const uint16_t PROGMEM function_combo[]     = {SM_ESC,      KC_EQL,             
 
 combo_t key_combos[] = {
   [CM_CAPS] = COMBO(capsword_combo,     CW_TOGG),
-  [CM_CPS2] = COMBO(capsword2_combo,    CW_TOGG),
   [CM_MLG2] = COMBO(mtlogin2_combo,     SM_LOGN),
   [CM_PREV] = COMBO(mprev_combo,        KC_MPRV),
   [CM_PLAY] = COMBO(play_combo,         KC_MPLY),
