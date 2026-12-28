@@ -266,7 +266,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   TGFUN,   DF_LYR1, DF_LYR2, DF_LYR3, DF_LYR4, _______,                                             RGB_SLD, RGB_REC, _______, _______, _______, _______,
   _______, DF_LAYR, _______, EE_CLR,  _______, _______,                                             RM_NEXT, RM_HUEU, RM_SATU, RM_VALU, RM_SPDU, _______,
   _______, _______, _______, DB_TOGG, _______, _______,                                             RM_PREV, RM_HUED, RM_SATD, RM_VALD, RM_SPDD, _______,
-  _______, MT_STTD, MT_DTTD, MT_MTTD, MT_GTTD, MT_SGTD,                                             MT_SGTI, MT_GTTI, MT_MTTI, MT_DTTI, MT_STTI, TT_CHEK,
+  _______, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
                                                         KC_DEL,  _______,         _______, _______
 ),
 

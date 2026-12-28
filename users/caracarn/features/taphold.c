@@ -6,18 +6,6 @@
 #include "caracarn_runtime.h"
 // #include "modules/getreuer/tap_flow/tap_flow.h"
 
-uint16_t get_custom_tapping_term(uint16_t custom_tapping_term) {
-    return custom_tapping_term;
-}
-
-void increase_custom_tapping_term(uint16_t *custom_tapping_term) {
-    *custom_tapping_term += 5;
-}
-
-void decrease_custom_tapping_term(uint16_t *custom_tapping_term) {
-    *custom_tapping_term -= 5;
-}
-
 uint16_t get_tapping_term_result(uint16_t keycode) {
     switch (keycode) {
         case LOL_THM:
@@ -109,13 +97,13 @@ uint16_t get_tapping_term_result(uint16_t keycode) {
         case CA_QUOT:
         case SFT_ESC:
         case SFT_QUO:
-          return get_custom_tapping_term(user_config.tapping_term.modtap);
+          return user_config.tapping_term.modtap;
         case LSM_A:
         case RSM_SCN:
         // case SFT_TAB:
         case SFT_BSP:
         case SFT_Z:
-            return get_custom_tapping_term(user_config.tapping_term.shift);
+            return user_config.tapping_term.shift;
         default:
             return g_tapping_term;
     }
@@ -239,7 +227,7 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_
                     return 0;
                 } else {
                     dprintln("[TAP_FLOW_CUSTOM] get_flow_tap_term->prev_keycode not CA_Z case");
-                    return get_custom_tapping_term(user_config.tapping_term.gqt);
+                    return user_config.tapping_term.gqt;
                 }
 
             case LHM_D:
@@ -248,14 +236,14 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_
                     dprintln("[TAP_FLOW_CUSTOM] get_flow_tap_term->prev_keycode =  CA_Z or LIR_THM case");
                     return 0;
                 } else {
-                    return get_custom_tapping_term(user_config.tapping_term.shift_gqt);
+                    return user_config.tapping_term.shift_gqt;
                 }
 
             case LIR_THM:
                 dprintln("get_tap_flow triggered, LIR_THM case");
                 if  (prev_keycode == LQM_S || prev_keycode == LHM_F) {
-                    dprintln("returning get_custom_tapping_term for LIR_THM case");
-                    return get_custom_tapping_term(user_config.tapping_term.gqt);
+                    dprintln("returning gqt for LIR_THM case");
+                    return user_config.tapping_term.gqt;
                 } else {
                     dprintln("returning 0 TT");
                     return 0;
@@ -275,7 +263,7 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_
             case RCM_I:
             case RCM_O:
                 dprintln("get_tap_flow triggered, gqt case");
-                return get_custom_tapping_term(user_config.tapping_term.gqt);
+                return user_config.tapping_term.gqt;
 
             case LCM_S:
             case RCM_E:
@@ -284,7 +272,7 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_
             // case SFT_TAB:
             case SFT_QUO:
                 dprintln("get_tap_flow triggered, shift gqt case");
-                return get_custom_tapping_term(user_config.tapping_term.shift_gqt);
+                return user_config.tapping_term.shift_gqt;
 
             // case SFT_Z:
             // case SFT_QUE:
