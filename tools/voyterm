@@ -18,7 +18,7 @@ voyterm save               keep the current terms and RGB after unplugging
 voyterm export [FILE]      write the current terms and RGB to a file
 voyterm import [FILE]      load them from a file (then run save to keep them)
 
-voyterm flash              compile, and only if that works, enter the bootloader and flash
+voyterm flash              run qmk flash, entering the bootloader once the build passes
 voyterm boot               enter the bootloader
 
 Changes apply right away and are lost on unplug until saved. FILE defaults to
@@ -26,9 +26,10 @@ tools/voyager.toml. Runs on the Python that Homebrew's qmk ships, which already 
 hid library.
 """
 import colorsys
+import os
+import pty
 import re
 import shutil
-import subprocess
 import sys
 import textwrap
 import time
@@ -301,16 +302,26 @@ def flash():
     qmk = shutil.which("qmk")
     if not qmk:
         sys.exit("voyterm: can't find the qmk command.")
-    if subprocess.run([qmk, "compile", *BUILD], cwd=REPO).returncode:
-        sys.exit("voyterm: the build failed, so the keyboard was left alone.")
+    # qmk only prints this once the build has passed and it is waiting to flash.
+    waiting, seen, asked = b"Bootloader not found", b"", False
 
-    dev = open_keyboard(required=False)
-    if dev and boot(dev):
-        print("\nBuild passed. Keyboard is entering its bootloader.")
-    else:
-        print("\nBuild passed. Put the keyboard in its bootloader now (LDR b o o t).")
-    if subprocess.run([qmk, "flash", *BUILD], cwd=REPO).returncode:
-        sys.exit("voyterm: flashing failed. Unplug the keyboard and plug it back in, then try again.")
+    def watch(fd):
+        nonlocal seen, asked
+        data = os.read(fd, 1024)
+        seen = (seen + data)[-4096:]
+        if asked or waiting not in seen:
+            return data
+        asked = True
+        dev = open_keyboard(required=False)
+        if dev and boot(dev):
+            return data + b"\r\nBuild passed. Keyboard is entering its bootloader.\r\n"
+        return data + b"\r\nBuild passed. Put the keyboard in its bootloader now (LDR b o o t).\r\n"
+
+    os.chdir(REPO)
+    if pty.spawn([qmk, "flash", *BUILD], watch):
+        if asked:
+            sys.exit("voyterm: flashing failed. If the keyboard isn't responding, unplug it and plug it back in.")
+        sys.exit("voyterm: the build failed, so the keyboard was left alone.")
 
     for _ in range(20):
         time.sleep(0.5)
