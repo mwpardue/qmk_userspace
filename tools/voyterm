@@ -1,25 +1,49 @@
 #!/opt/homebrew/opt/qmk/libexec/bin/python
-"""View and change the Voyager's tapping terms over raw HID.
+"""View and change the Voyager's settings over raw HID, and flash it.
 
-voyterm                 list every term
-voyterm NAME            show one term
-voyterm info [NAME]     explain what each term does and which keys it covers
-voyterm NAME VALUE      set a term now (lost on unplug until saved)
-voyterm save            keep the current values
-voyterm reset [NAME]    go back to the compiled default, for one term or all
+voyterm                    list every tapping term
+voyterm NAME [VALUE]       show or set one term
+voyterm info [NAME]        explain what each term does and which keys it covers
+voyterm reset [NAME]       go back to the compiled default, for one term or all
 
-Runs on the Python that Homebrew's qmk ships, which already has the hid library.
+voyterm rgb                show the RGB settings
+voyterm rgb effects        list the effects in this build
+voyterm rgb effect NAME    pick an effect
+voyterm rgb FIELD VALUE    set hue, sat, val or speed, 0 to 255
+voyterm rgb on|off         turn the lighting on or off
+
+voyterm save               keep the current terms and RGB after unplugging
+voyterm export [FILE]      write the current terms and RGB to a file
+voyterm import [FILE]      load them from a file (then run save to keep them)
+
+voyterm flash              compile, and only if that works, enter the bootloader and flash
+voyterm boot               enter the bootloader
+
+Changes apply right away and are lost on unplug until saved. FILE defaults to
+tools/voyager.toml. Runs on the Python that Homebrew's qmk ships, which already has the
+hid library.
 """
+import shutil
+import subprocess
 import sys
 import textwrap
+import time
+import tomllib
+from pathlib import Path
 
 import hid
 
 VID, PID = 0x3297, 0x1977
 USAGE_PAGE, USAGE = 0xFF60, 0x61
 MAGIC = 0x54
-GET, SET, SAVE, RESET = 1, 2, 3, 4
+GET, SET, SAVE, RESET, RGB_GET, RGB_SET, RGB_NAME, BOOT = range(1, 9)
+BOOT_KEY = 0xB007
+RGB_FIELDS = ("power", "effect", "hue", "sat", "val", "speed")
 MAX_VALUE = 500
+REPO = Path(__file__).resolve().parent.parent
+SETTINGS = REPO / "tools" / "voyager.toml"
+BUILD = ["-kb", "zsa/voyager", "-km", "caracarn"]
+NOT_SAVED = "Not saved yet: run voyterm save to keep this."
 
 # Summary, what it does, keys as (ms added to the term, keys), and how to tune it.
 # Keep in step with users/caracarn/features/taphold.c. Keys are for the _BASE and _GAMING layouts.
@@ -78,19 +102,56 @@ def open_keyboard(required=True):
     sys.exit("voyterm: no Voyager with raw HID found. Is it plugged in and flashed with RAW_ENABLE?")
 
 
-def ask(dev, command, index=0, value=0):
+def exchange(dev, command, index=0, value=0):
+    """Send one request. Returns the reply, or None if the keyboard ignored it."""
     request = bytes([MAGIC, command, index, value & 0xFF, value >> 8])
     dev.write(b"\x00" + request.ljust(32, b"\x00"))
     reply = dev.read(32, 1000)
     if len(reply) < 32 or reply[0] != MAGIC or reply[1] != command or reply[2] != index:
-        sys.exit("voyterm: no valid reply from the keyboard.")
+        return None
+    return reply
+
+
+def ask(dev, command, index=0, value=0):
+    reply = exchange(dev, command, index, value)
+    if reply is None:
+        sys.exit("voyterm: the keyboard didn't accept that. Its firmware may be older than this script: try voyterm flash.")
+    return reply
+
+
+def text(data):
+    return data.split(b"\x00")[0].decode()
+
+
+def term(dev, command, index=0, value=0):
+    reply = ask(dev, command, index, value)
     return {
         "index": index,
         "value": int.from_bytes(reply[3:5], "little"),
         "default": int.from_bytes(reply[5:7], "little"),
         "count": reply[7],
-        "name": reply[8:].split(b"\x00")[0].decode(),
+        "name": text(reply[8:]),
     }
+
+
+def read_terms(dev):
+    first = term(dev, GET)
+    return {t["name"]: t for t in [first] + [term(dev, GET, i) for i in range(1, first["count"])]}
+
+
+def read_rgb(dev, command=RGB_GET, index=0, value=0):
+    reply = ask(dev, command, index, value)
+    state = dict(zip(RGB_FIELDS, reply[3:9]))
+    state["effect_count"] = reply[9]
+    return state
+
+
+def effect_name(dev, index):
+    return text(ask(dev, RGB_NAME, index)[3:]).lower()
+
+
+def read_effects(dev):
+    return {effect_name(dev, i): i for i in range(1, read_rgb(dev)["effect_count"])}
 
 
 def show(term):
@@ -117,20 +178,150 @@ def explain(name, term):
         print(textwrap.fill(line, 88, initial_indent="  ", subsequent_indent="  " + " " * (10 if line.startswith("  ") else 0), break_long_words=False, drop_whitespace=True, replace_whitespace=False))
 
 
+def show_rgb(dev, state):
+    print(f"power       {'on' if state['power'] else 'off'}")
+    print(f"effect      {effect_name(dev, state['effect'])}")
+    for field in RGB_FIELDS[2:]:
+        print(f"{field:<12}{state[field]}")
+
+
+def number(value, limit):
+    if not value.isdecimal() or int(value) > limit:
+        sys.exit(f"voyterm: value must be a whole number from 0 to {limit}.")
+    return int(value)
+
+
+def rgb(args):
+    dev = open_keyboard()
+    if not args:
+        show_rgb(dev, read_rgb(dev))
+        return
+    if args == ["effects"]:
+        current = read_rgb(dev)["effect"]
+        for name, index in read_effects(dev).items():
+            print(f"{'*' if index == current else ' '} {name}")
+        return
+    if args in (["on"], ["off"]):
+        field, value = "power", int(args[0] == "on")
+    elif len(args) == 2 and args[0] == "effect":
+        effects = read_effects(dev)
+        if args[1].lower() not in effects:
+            sys.exit(f"voyterm: unknown effect '{args[1]}'. Use one of: {', '.join(effects)}")
+        field, value = "effect", effects[args[1].lower()]
+    elif len(args) == 2 and args[0] in RGB_FIELDS[2:]:
+        field, value = args[0], number(args[1], 255)
+    else:
+        sys.exit("voyterm: unknown rgb command. Try voyterm --help.")
+    show_rgb(dev, read_rgb(dev, RGB_SET, RGB_FIELDS.index(field), value))
+    print(NOT_SAVED)
+
+
+def export_settings(path):
+    dev = open_keyboard()
+    lines = ["# Voyager settings, written by voyterm export. Load with voyterm import.", "[terms]"]
+    lines += [f"{name} = {t['value']}" for name, t in read_terms(dev).items()]
+    state = read_rgb(dev)
+    lines += ["", "[rgb]", f"power = {'true' if state['power'] else 'false'}", f'effect = "{effect_name(dev, state["effect"])}"']
+    lines += [f"{field} = {state[field]}" for field in RGB_FIELDS[2:]]
+    path.write_text("\n".join(lines) + "\n")
+    print(f"Wrote {path}")
+
+
+def import_settings(path):
+    try:
+        data = tomllib.loads(path.read_text())
+    except FileNotFoundError:
+        sys.exit(f"voyterm: {path} doesn't exist. Run voyterm export first.")
+    except tomllib.TOMLDecodeError as error:
+        sys.exit(f"voyterm: can't read {path}: {error}")
+
+    dev = open_keyboard()
+    terms, effects = read_terms(dev), read_effects(dev)
+    changes, problems = [], [f"unknown section [{name}]" for name in data if name not in ("terms", "rgb")]
+
+    def whole(value, limit):
+        return type(value) is int and 0 <= value <= limit
+
+    for name, value in data.get("terms", {}).items():
+        if name not in terms:
+            problems.append(f"unknown term {name}")
+        elif not whole(value, MAX_VALUE):
+            problems.append(f"{name} must be a whole number from 0 to {MAX_VALUE}")
+        else:
+            changes.append((SET, terms[name]["index"], value))
+    for name, value in data.get("rgb", {}).items():
+        if name not in RGB_FIELDS:
+            problems.append(f"unknown rgb setting {name}")
+            continue
+        if name == "power" and type(value) is bool:
+            value = int(value)
+        elif name == "effect" and value in effects:
+            value = effects[value]
+        elif name in ("power", "effect") or not whole(value, 255):
+            problems.append(f"rgb {name} has a bad value: {value}")
+            continue
+        changes.append((RGB_SET, RGB_FIELDS.index(name), value))
+    if problems:
+        sys.exit("voyterm: nothing changed. " + "; ".join(problems) + ".")
+
+    for change in changes:
+        ask(dev, *change)
+    print(f"Loaded {len(changes)} settings from {path}")
+    print(NOT_SAVED)
+
+
+def boot(dev):
+    return exchange(dev, BOOT, 0, BOOT_KEY) is not None
+
+
+def flash():
+    qmk = shutil.which("qmk")
+    if not qmk:
+        sys.exit("voyterm: can't find the qmk command.")
+    if subprocess.run([qmk, "compile", *BUILD], cwd=REPO).returncode:
+        sys.exit("voyterm: the build failed, so the keyboard was left alone.")
+
+    dev = open_keyboard(required=False)
+    if dev and boot(dev):
+        print("\nBuild passed. Keyboard is entering its bootloader.")
+    else:
+        print("\nBuild passed. Put the keyboard in its bootloader now (LDR b o o t).")
+    if subprocess.run([qmk, "flash", *BUILD], cwd=REPO).returncode:
+        sys.exit("voyterm: flashing failed. Unplug the keyboard and plug it back in, then try again.")
+
+    for _ in range(20):
+        time.sleep(0.5)
+        if any(info["usage_page"] == USAGE_PAGE for info in hid.enumerate(VID, PID)):
+            print("Flashed, and the keyboard is back.")
+            return
+    print("Flashed, but the keyboard hasn't come back yet. Try unplugging it and plugging it back in.")
+
+
 def main(args):
     if args and args[0] in ("-h", "--help", "help"):
         print(__doc__.strip())
         return
+    if args and args[0] == "rgb":
+        rgb(args[1:])
+        return
     if len(args) > 2:
         sys.exit("voyterm: too many arguments. Try voyterm --help.")
+    if args and args[0] in ("export", "import"):
+        path = Path(args[1]).expanduser() if len(args) == 2 else SETTINGS
+        (export_settings if args[0] == "export" else import_settings)(path)
+        return
+    if args == ["flash"]:
+        flash()
+        return
+    if args == ["boot"]:
+        if not boot(open_keyboard()):
+            sys.exit("voyterm: this firmware can't do that yet. Use LDR b o o t.")
+        print("Keyboard is entering its bootloader. Unplug it and plug it back in to cancel.")
+        return
 
     info = bool(args) and args[0] == "info"
     dev = open_keyboard(required=not info)
-    if dev:
-        first = ask(dev, GET)
-        terms = {t["name"]: t for t in [first] + [ask(dev, GET, i) for i in range(1, first["count"])]}
-    else:
-        terms = dict.fromkeys(INFO)
+    terms = read_terms(dev) if dev else dict.fromkeys(INFO)
 
     def find(name):
         if name not in terms:
@@ -145,24 +336,22 @@ def main(args):
                 print()
             explain(name, terms[name])
     elif not args:
-        for term in terms.values():
-            show(term)
+        for item in terms.values():
+            show(item)
     elif args == ["save"]:
         ask(dev, SAVE)
         print("Saved.")
     elif args[0] == "reset":
-        for index in [find(args[1])] if len(args) == 2 else range(first["count"]):
-            show(ask(dev, RESET, index))
-        print("Not saved yet: run voyterm save to keep this.")
+        for index in [find(args[1])] if len(args) == 2 else range(len(terms)):
+            show(term(dev, RESET, index))
+        print(NOT_SAVED)
     elif len(args) == 1:
         find(args[0])
         show(terms[args[0]])
     else:
         index = find(args[0])
-        if not args[1].isdecimal() or int(args[1]) > MAX_VALUE:
-            sys.exit(f"voyterm: value must be a whole number from 0 to {MAX_VALUE}.")
-        show(ask(dev, SET, index, int(args[1])))
-        print("Not saved yet: run voyterm save to keep this.")
+        show(term(dev, SET, index, number(args[1], MAX_VALUE)))
+        print(NOT_SAVED)
 
 
 if __name__ == "__main__":
