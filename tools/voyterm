@@ -12,6 +12,8 @@ voyterm rgb effect NAME    pick an effect
 voyterm rgb FIELD VALUE    set hue, sat, val or speed, 0 to 255
 voyterm rgb on|off         turn the lighting on or off
 
+voyterm light COLOR|off    tint the whole board, e.g. ff5c57 (never saved)
+
 voyterm save               keep the current terms and RGB after unplugging
 voyterm export [FILE]      write the current terms and RGB to a file
 voyterm import [FILE]      load them from a file (then run save to keep them)
@@ -23,6 +25,8 @@ Changes apply right away and are lost on unplug until saved. FILE defaults to
 tools/voyager.toml. Runs on the Python that Homebrew's qmk ships, which already has the
 hid library.
 """
+import colorsys
+import re
 import shutil
 import subprocess
 import sys
@@ -36,7 +40,7 @@ import hid
 VID, PID = 0x3297, 0x1977
 USAGE_PAGE, USAGE = 0xFF60, 0x61
 MAGIC = 0x54
-GET, SET, SAVE, RESET, RGB_GET, RGB_SET, RGB_NAME, BOOT = range(1, 9)
+GET, SET, SAVE, RESET, RGB_GET, RGB_SET, RGB_NAME, BOOT, LIGHT = range(1, 10)
 BOOT_KEY = 0xB007
 RGB_FIELDS = ("power", "effect", "hue", "sat", "val", "speed")
 MAX_VALUE = 500
@@ -96,7 +100,13 @@ INFO = {
 def open_keyboard(required=True):
     for info in hid.enumerate(VID, PID):
         if info["usage_page"] == USAGE_PAGE and info["usage"] == USAGE:
-            return hid.Device(path=info["path"])
+            # macOS lets one program at a time open it, so wait out another voyterm.
+            for _ in range(20):
+                try:
+                    return hid.Device(path=info["path"])
+                except hid.HIDException:
+                    time.sleep(0.05)
+            sys.exit("voyterm: another program is using the keyboard.")
     if not required:
         return None
     sys.exit("voyterm: no Voyager with raw HID found. Is it plugged in and flashed with RAW_ENABLE?")
@@ -270,6 +280,19 @@ def import_settings(path):
     print(NOT_SAVED)
 
 
+def light(color):
+    if color == "off":
+        ask(open_keyboard(), LIGHT)
+        return
+    match = re.fullmatch(r"(?:#|0x(?:[0-9a-f]{2})?)?([0-9a-f]{6})", color.lower())
+    if not match:
+        sys.exit("voyterm: color must be off or six hex digits, like ff5c57.")
+    red, green, blue = (part / 255 for part in bytes.fromhex(match[1]))
+    hue, sat, _ = colorsys.rgb_to_hsv(red, green, blue)
+    # Pastels look white on the LEDs, so keep the hue and use full saturation.
+    ask(open_keyboard(), LIGHT, 1, round(hue * 255) | (255 if sat > 0.1 else 0) << 8)
+
+
 def boot(dev):
     return exchange(dev, BOOT, 0, BOOT_KEY) is not None
 
@@ -309,6 +332,9 @@ def main(args):
     if args and args[0] in ("export", "import"):
         path = Path(args[1]).expanduser() if len(args) == 2 else SETTINGS
         (export_settings if args[0] == "export" else import_settings)(path)
+        return
+    if len(args) == 2 and args[0] == "light":
+        light(args[1])
         return
     if args == ["flash"]:
         flash()

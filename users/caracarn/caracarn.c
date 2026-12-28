@@ -19,6 +19,7 @@
 #endif
 
 user_config_t user_config;
+hid_light_t   hid_light;
 
 #ifdef QUANTUM_PAINTER_ENABLE
 painter_menu_t painter_menu;
@@ -427,7 +428,7 @@ void housekeeping_task_user(void) {
 #include "raw_hid.h"
 
 // Commands for tools/voyterm. Anything on the host can send these, so never expose secrets here.
-enum { HID_TERM_GET = 1, HID_TERM_SET, HID_SAVE, HID_TERM_RESET, HID_RGB_GET, HID_RGB_SET, HID_RGB_NAME, HID_BOOT };
+enum { HID_TERM_GET = 1, HID_TERM_SET, HID_SAVE, HID_TERM_RESET, HID_RGB_GET, HID_RGB_SET, HID_RGB_NAME, HID_BOOT, HID_LIGHT };
 enum { HID_RGB_POWER, HID_RGB_EFFECT, HID_RGB_HUE, HID_RGB_SAT, HID_RGB_VAL, HID_RGB_SPEED };
 #define HID_MAGIC 0x54
 #define HID_REPORT_SIZE 32
@@ -524,6 +525,9 @@ void raw_hid_receive(uint8_t *data, uint8_t length) {
         case HID_RGB_NAME:
             if (index < 1 || index >= RGB_MATRIX_EFFECT_MAX) { return; }
             strncpy((char *)&reply[3], rgb_matrix_get_mode_name(index), HID_REPORT_SIZE - 4);
+            break;
+        case HID_LIGHT:
+            hid_light = (hid_light_t){.on = index, .hue = data[3], .sat = data[4]};
             break;
         case HID_BOOT:
             if (value != HID_BOOT_KEY) { return; }
