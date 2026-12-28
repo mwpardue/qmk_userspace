@@ -108,22 +108,18 @@ enum combos {
     CM_PLAY,
     CM_NEXT,
     CM_HEX,
-    CM_FUNC,
-    CM_LEAD,
-    CM_VIM
+    CM_FUNC
 };
 
 
 const uint16_t PROGMEM capsword_combo[]     = {LHM_D,       RHM_K,                        COMBO_END};
-const uint16_t PROGMEM capsword2_combo[]    = {CA_Z,        CA_SLSH,                      COMBO_END};
+const uint16_t PROGMEM capsword2_combo[]    = {SFT_Z,       SFT_QUE,                      COMBO_END};
 const uint16_t PROGMEM mtlogin2_combo[]     = {LIL_THM,     LQM_S,     LHM_D,             COMBO_END};
-const uint16_t PROGMEM mprev_combo[]        = {VIM_X,       KC_C,                         COMBO_END};
-const uint16_t PROGMEM play_combo[]         = {VIM_X,       KC_C,      KC_V,              COMBO_END};
+const uint16_t PROGMEM mprev_combo[]        = {KC_X,        KC_C,                         COMBO_END};
+const uint16_t PROGMEM play_combo[]         = {KC_X,        KC_C,      KC_V,              COMBO_END};
 const uint16_t PROGMEM mnext_combo[]        = {KC_C,        KC_V,                         COMBO_END};
-const uint16_t PROGMEM hex_combo[]          = {VIM_X,       VIM_DOT,                      COMBO_END};
-const uint16_t PROGMEM function_combo[]     = {KC_GRV,      KC_EQL,                       COMBO_END};
-const uint16_t PROGMEM leader_combo[]       = {KC_COMMA,    VIM_DOT,                      COMBO_END};
-const uint16_t PROGMEM vim_combo[]           = {KC_Q,        KC_W,                         COMBO_END};
+const uint16_t PROGMEM hex_combo[]          = {KC_X,        KC_DOT,                       COMBO_END};
+const uint16_t PROGMEM function_combo[]     = {SM_ESC,      KC_EQL,                       COMBO_END};
 
 combo_t key_combos[] = {
   [CM_CAPS] = COMBO(capsword_combo,     CW_TOGG),
@@ -133,9 +129,7 @@ combo_t key_combos[] = {
   [CM_PLAY] = COMBO(play_combo,         KC_MPLY),
   [CM_NEXT] = COMBO(mnext_combo,        KC_MNXT),
   [CM_HEX]  = COMBO(hex_combo,          TOHEX),
-  [CM_FUNC] = COMBO(function_combo,     TOFUN),
-  [CM_LEAD] = COMBO(leader_combo,       LEADER),
-  [CM_VIM]   = COMBO(vim_combo,         OSL(_VIM))
+  [CM_FUNC] = COMBO(function_combo,     TOFUN)
 };
 
 bool caps_word_press_user(uint16_t keycode) {
@@ -175,12 +169,12 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 
 //1
 [_BASE] = LAYOUT(
-  KC_GRV,  KC_1,   KC_2,    KC_3,    KC_4,    KC_5,                                                KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_EQL,
-  KC_TAB,  KC_Q,   KC_W,    KC_E,    KC_R,    KC_T,                                                KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_MINS,
-  SFT_ESC, LHM_A,  LQM_S,   LHM_D,   LHM_F,   KC_G,                                                KC_H,    RHM_J,   RHM_K,   RHM_L,   RHM_SCN, SFT_QUO,
-  MEH_XCS, CA_Z,   VIM_X,   KC_C,    KC_V,    KC_B,                                                KC_N,    KC_M,    KC_COMM, VIM_DOT, CA_SLSH, MEH_BSL,
-                                                       LIL_THM,   LOL_THM,          LOR_THM, LIR_THM
-                                                    // NAV/BSPC  NUM/ENTER           ENTER  SYM/SPACE
+  SM_ESC,  KC_1,   KC_2,    KC_3,    KC_4,    KC_5,                                                KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_EQL,
+  KC_GRV,  KC_Q,   KC_W,    KC_E,    KC_R,    KC_T,                                                KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_MINS,
+  CA_TAB,  LHM_A,  LQM_S,   LHM_D,   LHM_F,   KC_G,                                                KC_H,    RHM_J,   RHM_K,   RHM_L,   RHM_SCN, CA_QUOT,
+  MEH_RET, SFT_Z,  KC_X,    KC_C,    KC_V,    KC_B,                                                KC_N,    KC_M,    KC_COMM, KC_DOT,  SFT_QUE, MEH_BSL,
+                                                       LIL_THM,   LOL_THM,          VIM_RET, LIR_THM
+                                                    // NAV/BSPC  NUM/ENTER         VIM/ENTER SYM/SPACE
 ),
 
 //2

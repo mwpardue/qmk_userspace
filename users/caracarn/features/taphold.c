@@ -83,7 +83,6 @@ uint16_t get_tapping_term_result(uint16_t keycode) {
         case GUI_BSL:
         case CTL_ESC:
         case CTL_QUO:
-        case MEH_NUM:
         case CA_TAB:
           return g_tapping_term + 100;
         case LHM_A:

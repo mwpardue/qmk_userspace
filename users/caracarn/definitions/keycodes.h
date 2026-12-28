@@ -150,7 +150,6 @@ enum {
 #define MEH_TAB MEH_T(KC_TAB)
 #define MEH_ESC MEH_T(KC_ESC)
 #define GUI_ESC GUI_T(KC_ESC)
-#define MEH_NUM MEH_T(KC_F15)
 #define APP_ESC LT(_APPSWITCH, KC_ESC)
 #define APP_TAB LT(_APPSWITCH, KC_TAB)
 #define APP_MIN LT(_APPSWITCH, KC_MINS)
