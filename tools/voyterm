@@ -3,6 +3,7 @@
 
 voyterm                 list every term
 voyterm NAME            show one term
+voyterm info [NAME]     explain what each term does and which keys it covers
 voyterm NAME VALUE      set a term now (lost on unplug until saved)
 voyterm save            keep the current values
 voyterm reset [NAME]    go back to the compiled default, for one term or all
@@ -10,6 +11,7 @@ voyterm reset [NAME]    go back to the compiled default, for one term or all
 Runs on the Python that Homebrew's qmk ships, which already has the hid library.
 """
 import sys
+import textwrap
 
 import hid
 
@@ -19,11 +21,60 @@ MAGIC = 0x54
 GET, SET, SAVE, RESET = 1, 2, 3, 4
 MAX_VALUE = 500
 
+# Summary, what it does, keys as (ms added to the term, keys), and how to tune it.
+# Keep in step with users/caracarn/features/taphold.c. Keys are for the _BASE and _GAMING layouts.
+INFO = {
+    "base": (
+        "Thumbs, layer keys and everything else",
+        "How long a key is held before it counts as a hold. Used by every tap-hold key without its own term.",
+        [
+            (0, "Enter/Vim (right thumb), / (Shift), \\ (Meh), sticky Ctrl+Alt on the numpad layer"),
+            (40, "Backspace/Nav and Enter/Num (left thumbs)"),
+            (100, "Space/Sym (right thumb), Tab (Ctrl+Alt), Leader (Meh)"),
+            (100, "Nav layer: sticky mods, copy, paste, screenshot tap dances"),
+            (100, "Numpad layer: @ \\ ( ) mod-taps"),
+        ],
+        "Raise it if taps are dropped or turn into holds. Lower it if holds feel slow.",
+    ),
+    "modtap": (
+        "Home-row mods and '",
+        "How long a home-row key is held before it becomes its modifier.",
+        [(0, "A S D F  J K L ;  and ' (Ctrl+Alt)")],
+        "Raise it if slow typing triggers modifiers. Lower it if modifiers feel slow.",
+    ),
+    "shift": (
+        "Z as Shift",
+        "How long Z is held on its own before it becomes Shift. Pressing another key while Z is down can make it Shift sooner.",
+        [(0, "Z")],
+        "Raise it if a slow Z goes missing. Lower it if Shift feels slow with the mouse.",
+    ),
+    "gqt": (
+        "Flow tap for home-row Ctrl, Alt and Cmd",
+        "Within this time of the last typed key, these keys always type their letter. Off for ; and '.",
+        [(0, "A S F  J L"), (0, "Space/Sym, only right after S or F")],
+        "Raise it if fast typing triggers modifiers. Lower it if shortcuts pressed right after typing are missed.",
+    ),
+    "shift_gqt": (
+        "Flow tap for home-row Shift",
+        "Within this time of the last typed key, these keys always type their letter. Off right after Space.",
+        [(0, "D K")],
+        "Raise it if fast typing gives stray capitals. Lower it if capitals are missed.",
+    ),
+    "shift_flow": (
+        "Flow tap for Z and / as Shift",
+        "Within this time of the last typed key, Z and / always type themselves. Off right after Space.",
+        [(0, "Z  /")],
+        "Raise it if paths turn into capitals. Lower it if capitals are missed.",
+    ),
+}
 
-def open_keyboard():
+
+def open_keyboard(required=True):
     for info in hid.enumerate(VID, PID):
         if info["usage_page"] == USAGE_PAGE and info["usage"] == USAGE:
             return hid.Device(path=info["path"])
+    if not required:
+        return None
     sys.exit("voyterm: no Voyager with raw HID found. Is it plugged in and flashed with RAW_ENABLE?")
 
 
@@ -43,7 +94,27 @@ def ask(dev, command, index=0, value=0):
 
 
 def show(term):
-    print(f"{term['name']:<12}{term['value']:>4}  (default {term['default']})")
+    summary = INFO[term["name"]][0] if term["name"] in INFO else ""
+    print(f"{term['name']:<12}{term['value']:>4}  (default {term['default']:>3})  {summary}".rstrip())
+
+
+def explain(name, term):
+    value = f": {term['value']} ms (default {term['default']})" if term else ""
+    print(f"{name}{value}")
+    if name not in INFO:
+        print("  No description yet. Add one to INFO in tools/voyterm.")
+        return
+    _, what, keys, tune = INFO[name]
+    lines = [what] + ["Keys:"]
+    for extra, covered in keys:
+        if term:
+            when = f"{term['value'] + extra} ms"
+        else:
+            when = f"+{extra} ms" if extra else ""
+        lines.append(f"  {when:<8}{covered}" if when else f"  {covered}")
+    lines.append(tune)
+    for line in lines:
+        print(textwrap.fill(line, 88, initial_indent="  ", subsequent_indent="  " + " " * (10 if line.startswith("  ") else 0), break_long_words=False, drop_whitespace=True, replace_whitespace=False))
 
 
 def main(args):
@@ -53,16 +124,27 @@ def main(args):
     if len(args) > 2:
         sys.exit("voyterm: too many arguments. Try voyterm --help.")
 
-    dev = open_keyboard()
-    first = ask(dev, GET)
-    terms = {t["name"]: t for t in [first] + [ask(dev, GET, i) for i in range(1, first["count"])]}
+    info = bool(args) and args[0] == "info"
+    dev = open_keyboard(required=not info)
+    if dev:
+        first = ask(dev, GET)
+        terms = {t["name"]: t for t in [first] + [ask(dev, GET, i) for i in range(1, first["count"])]}
+    else:
+        terms = dict.fromkeys(INFO)
 
     def find(name):
         if name not in terms:
             sys.exit(f"voyterm: unknown term '{name}'. Use one of: {', '.join(terms)}")
-        return terms[name]["index"]
+        return terms[name]["index"] if terms[name] else None
 
-    if not args:
+    if info:
+        if len(args) == 2:
+            find(args[1])
+        for i, name in enumerate(args[1:] or terms):
+            if i:
+                print()
+            explain(name, terms[name])
+    elif not args:
         for term in terms.values():
             show(term)
     elif args == ["save"]:

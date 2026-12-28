@@ -30,6 +30,7 @@ typedef union {
 
 extern user_runtime_state_t user_runtime_state;
 
+// Describe each term in INFO in tools/voyterm.
 //    field        default
 #define TAPPING_TERMS(X)                  \
     X(base,        TAPPING_TERM)          \
