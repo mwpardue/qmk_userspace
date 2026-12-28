@@ -8,7 +8,7 @@
 #undef LOCKING_RESYNC_ENABLE
 
 #define EECONFIG_USER_DATA_SIZE 64
-#define EECONFIG_USER_DATA_VERSION 0x5601 // Bump when user_config_t changes.
+#define EECONFIG_USER_DATA_VERSION 0x5602 // Bump when user_config_t changes.
 
 // Make it easier to work with tap hold
 #ifdef CAPSWORD_ENABLE
@@ -37,7 +37,8 @@
     #define SHIFT_TAPPING_TERM 200
     #define MODTAP_FLOW_TERM 125
     #define HRM_SHIFT_FLOW_TERM 50
-    #define SHIFT_FLOW_TERM 120
+    #define Z_FLOW_TERM 25
+    #define SLASH_FLOW_TERM 75
 #ifdef ACHORDION_ENABLE
     #define ACHORDION_TAPPING_TERM 800
 #endif

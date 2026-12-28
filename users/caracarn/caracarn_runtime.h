@@ -47,7 +47,8 @@ extern hid_light_t hid_light;
     X(shift,       SHIFT_TAPPING_TERM)    \
     X(gqt,         MODTAP_FLOW_TERM)      \
     X(shift_gqt,   HRM_SHIFT_FLOW_TERM)   \
-    X(shift_flow,  SHIFT_FLOW_TERM)
+    X(z_flow,      Z_FLOW_TERM)           \
+    X(slash_flow,  SLASH_FLOW_TERM)
 
 typedef struct {
     #ifdef QUANTUM_PAINTER_ENABLE

@@ -89,11 +89,17 @@ INFO = {
         [(0, "D K")],
         "Raise it if fast typing gives stray capitals. Lower it if capitals are missed.",
     ),
-    "shift_flow": (
-        "Flow tap for Z and / as Shift",
-        "Within this time of the last typed key, Z and / always type themselves. Off right after Space.",
-        [(0, "Z  /")],
-        "Raise it if paths turn into capitals. Lower it if capitals are missed.",
+    "z_flow": (
+        "Flow tap for Z as Shift",
+        "Within this time of the last typed key, Z always types itself. Off right after Space.",
+        [(0, "Z")],
+        "Raise it if amazon comes out as amaOn. Lower it if ? comes out as z/.",
+    ),
+    "slash_flow": (
+        "Flow tap for / as Shift",
+        "Within this time of the last typed key, / always types itself. Off right after Space.",
+        [(0, "/")],
+        "Raise it if paths turn into capitals. Lower it if ! comes out as /1.",
     ),
 }
 

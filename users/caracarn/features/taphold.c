@@ -177,7 +177,6 @@ bool get_permissive_hold_result(uint16_t keycode) {
         case RHM_K:
         case LSM_A:
         case RSM_SCN:
-        case SFT_Z:
         case SFT_QUE:
         case MEH_Z:
         case MEH_QUE:
@@ -200,15 +199,16 @@ bool get_permissive_hold_result(uint16_t keycode) {
 uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_keycode) {
     dprintln("[TAP_FLOW_CUSTOM] get_flow_tap_term.");
     if (keycode == SFT_Z || keycode == SFT_QUE) {
+        uint16_t term = keycode == SFT_Z ? user_config.tapping_term.z_flow : user_config.tapping_term.slash_flow;
         // Capitals usually follow a space; a slash in a path or a z mid-word follows another character closely.
         if (prev_keycode == LIR_THM || prev_keycode == KC_SPC) { return 0; }
         switch (prev_keycode) {
             case KC_GRV:
             case KC_TILD:
             case KC_1 ... KC_0:
-                return user_config.tapping_term.shift_flow;
+                return term;
         }
-        return is_flow_tap_key(prev_keycode) ? user_config.tapping_term.shift_flow : 0;
+        return is_flow_tap_key(prev_keycode) ? term : 0;
     }
     if (is_flow_tap_key(keycode) && is_flow_tap_key(prev_keycode)) {
         dprintln("[TAP_FLOW_CUSTOM] get_flow_tap_term->is_flow_tap_key.");
