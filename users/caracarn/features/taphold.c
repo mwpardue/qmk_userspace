@@ -109,6 +109,7 @@ uint16_t get_tapping_term_result(uint16_t keycode) {
         case CA_QUOT:
         case SFT_ESC:
         case SFT_QUO:
+        case SFT_Z:
           return get_custom_tapping_term(user_config.tapping_term.modtap);
         case LSM_A:
         case RSM_SCN:
@@ -164,6 +165,7 @@ bool get_hold_on_other_key_press_result(uint16_t keycode) {
         case SFT_ESC:
         // case SFT_TAB:
         case SFT_BSP:
+        case SFT_Z:
         case NUM_ESC:
             // Immediately select the hold action when another key is pressed.
             return true;
@@ -209,6 +211,17 @@ bool get_permissive_hold_result(uint16_t keycode) {
 
 uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_keycode) {
     dprintln("[TAP_FLOW_CUSTOM] get_flow_tap_term.");
+    if (keycode == SFT_Z || keycode == SFT_QUE) {
+        // Capitals usually follow a space; a slash in a path or a z mid-word follows another character closely.
+        if (prev_keycode == LIR_THM || prev_keycode == KC_SPC) { return 0; }
+        switch (prev_keycode) {
+            case KC_GRV:
+            case KC_TILD:
+            case KC_1 ... KC_0:
+                return SHIFT_ALPHA_FLOW_TERM;
+        }
+        return is_flow_tap_key(prev_keycode) ? SHIFT_ALPHA_FLOW_TERM : 0;
+    }
     if (is_flow_tap_key(keycode) && is_flow_tap_key(prev_keycode)) {
         dprintln("[TAP_FLOW_CUSTOM] get_flow_tap_term->is_flow_tap_key.");
         // switch(prev_keycode) {
@@ -231,8 +244,6 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_
 
             case LHM_D:
             case RHM_K:
-            case SFT_Z:
-            case SFT_QUE:
                 if (prev_keycode == CA_Z || prev_keycode == LIR_THM) {
                     dprintln("[TAP_FLOW_CUSTOM] get_flow_tap_term->prev_keycode =  CA_Z or LIR_THM case");
                     return 0;

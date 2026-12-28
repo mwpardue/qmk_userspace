@@ -19,6 +19,7 @@
 #endif
 
 #define FLOW_TAP_TERM 175
+#define SHIFT_ALPHA_FLOW_TERM 120 // SFT_Z and SFT_QUE, after a typed character
 
 #ifdef TAPHOLD_ENABLE
     #define TAPPING_TERM_PER_KEY
