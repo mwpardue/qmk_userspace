@@ -232,19 +232,19 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
                     case MACOS:
                         user_config.system.os = WINDOWS;
                         SEND_STRING("win");
-                        eeconfig_update_user_datablock(&user_config, 0, EECONFIG_USER_DATA_SIZE);
+                        eeconfig_update_user_datablock(&user_config, 0, sizeof(user_config));
                         break;
 
                     case WINDOWS:
                         user_config.system.os = LINUX;
                         SEND_STRING("lin");
-                        eeconfig_update_user_datablock(&user_config, 0, EECONFIG_USER_DATA_SIZE);
+                        eeconfig_update_user_datablock(&user_config, 0, sizeof(user_config));
                         break;
 
                     case LINUX:
                         user_config.system.os = MACOS;
                         SEND_STRING("mac");
-                        eeconfig_update_user_datablock(&user_config, 0, EECONFIG_USER_DATA_SIZE);
+                        eeconfig_update_user_datablock(&user_config, 0, sizeof(user_config));
                         break;
 
                 }
@@ -331,7 +331,7 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
         case MT_MTTI:
             if (record->event.pressed) {
                 increase_custom_tapping_term(&user_config.tapping_term.modtap);
-                eeconfig_update_user_datablock_handler(&user_config, 0, EECONFIG_USER_DATA_SIZE);
+                eeconfig_update_user_datablock_handler(&user_config, 0, sizeof(user_config));
                 dprintf("Mod-Tap Tapping Term = %d\n", user_config.tapping_term.modtap);
             }
             return PROCESS_RECORD_RETURN_FALSE;
@@ -340,7 +340,7 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
         case MT_GTTI:
             if (record->event.pressed) {
                 increase_custom_tapping_term(&user_config.tapping_term.gqt);
-                eeconfig_update_user_datablock_handler(&user_config, 0, EECONFIG_USER_DATA_SIZE);
+                eeconfig_update_user_datablock_handler(&user_config, 0, sizeof(user_config));
                 dprintf("GQT Tapping Term = %d\n", user_config.tapping_term.gqt);
             }
             return PROCESS_RECORD_RETURN_FALSE;
@@ -349,7 +349,7 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
         case MT_SGTI:
             if (record->event.pressed) {
                 increase_custom_tapping_term(&user_config.tapping_term.shift_gqt);
-                eeconfig_update_user_datablock_handler(&user_config, 0, EECONFIG_USER_DATA_SIZE);
+                eeconfig_update_user_datablock_handler(&user_config, 0, sizeof(user_config));
                 dprintf("SGQT Tapping Term = %d\n", user_config.tapping_term.shift_gqt);
             }
             return PROCESS_RECORD_RETURN_FALSE;
@@ -374,7 +374,7 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
         case MT_MTTD:
             if (record->event.pressed) {
                 decrease_custom_tapping_term(&user_config.tapping_term.modtap);
-                eeconfig_update_user_datablock_handler(&user_config, 0, EECONFIG_USER_DATA_SIZE);
+                eeconfig_update_user_datablock_handler(&user_config, 0, sizeof(user_config));
                 dprintf("Mod-Tap Tapping Term = %d\n", user_config.tapping_term.modtap);
             }
             return PROCESS_RECORD_RETURN_FALSE;
@@ -383,7 +383,7 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
         case MT_GTTD:
             if (record->event.pressed) {
                 decrease_custom_tapping_term(&user_config.tapping_term.gqt);
-                eeconfig_update_user_datablock_handler(&user_config, 0, EECONFIG_USER_DATA_SIZE);
+                eeconfig_update_user_datablock_handler(&user_config, 0, sizeof(user_config));
                 dprintf("GQT Tapping Term = %d\n", user_config.tapping_term.gqt);
             }
             return PROCESS_RECORD_RETURN_FALSE;
@@ -392,7 +392,7 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
         case MT_SGTD:
             if (record->event.pressed) {
                 decrease_custom_tapping_term(&user_config.tapping_term.shift_gqt);
-                eeconfig_update_user_datablock_handler(&user_config, 0, EECONFIG_USER_DATA_SIZE);
+                eeconfig_update_user_datablock_handler(&user_config, 0, sizeof(user_config));
                 dprintf("SGQT Tapping Term = %d\n", user_config.tapping_term.shift_gqt);
             }
             return PROCESS_RECORD_RETURN_FALSE;

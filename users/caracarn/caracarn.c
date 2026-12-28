@@ -39,7 +39,7 @@ uint32_t eeconfig_read_user_datablock_handler(void *data, uint8_t offset, uint8_
 
 void keyboard_pre_init_user(void) {
   // Set our LED pin as output
-  eeconfig_read_user_datablock_handler(&user_config, 0, EECONFIG_USER_DATA_SIZE);
+  eeconfig_read_user_datablock_handler(&user_config, 0, sizeof(user_config));
 }
 
 void keyboard_post_init_user(void) {
@@ -103,7 +103,7 @@ void                       eeconfig_init_user(void) {
     user_config.tapping_term.gqt = 125;
     user_config.tapping_term.shift_gqt = 50;
     eeconfig_init_keymap();
-    eeconfig_update_user_datablock_handler(&user_config, 0, EECONFIG_USER_DATA_SIZE);
+    eeconfig_update_user_datablock_handler(&user_config, 0, sizeof(user_config));
 }
 
 __attribute__ ((weak)) void matrix_scan_keymap(void) {
