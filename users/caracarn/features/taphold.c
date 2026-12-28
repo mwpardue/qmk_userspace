@@ -109,12 +109,12 @@ uint16_t get_tapping_term_result(uint16_t keycode) {
         case CA_QUOT:
         case SFT_ESC:
         case SFT_QUO:
-        case SFT_Z:
           return get_custom_tapping_term(user_config.tapping_term.modtap);
         case LSM_A:
         case RSM_SCN:
         // case SFT_TAB:
         case SFT_BSP:
+        case SFT_Z:
             return get_custom_tapping_term(user_config.tapping_term.shift);
         default:
             return g_tapping_term;
@@ -218,9 +218,9 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_
             case KC_GRV:
             case KC_TILD:
             case KC_1 ... KC_0:
-                return SHIFT_ALPHA_FLOW_TERM;
+                return user_config.tapping_term.shift_flow;
         }
-        return is_flow_tap_key(prev_keycode) ? SHIFT_ALPHA_FLOW_TERM : 0;
+        return is_flow_tap_key(prev_keycode) ? user_config.tapping_term.shift_flow : 0;
     }
     if (is_flow_tap_key(keycode) && is_flow_tap_key(prev_keycode)) {
         dprintln("[TAP_FLOW_CUSTOM] get_flow_tap_term->is_flow_tap_key.");

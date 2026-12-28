@@ -44,6 +44,8 @@ void keyboard_pre_init_user(void) {
 
 void keyboard_post_init_user(void) {
     dprintln("keyboard_post_init_user");
+    if (!eeconfig_is_user_datablock_valid()) { eeconfig_init_user(); }
+    g_tapping_term = user_config.tapping_term.base;
     #ifdef QUANTUM_PAINTER_ENABLE
         display_post_init_user();
     #endif
@@ -98,10 +100,9 @@ void                       eeconfig_init_user(void) {
         };
     #endif
     user_config.system.os = MACOS;
-    user_config.tapping_term.shift = 150;
-    user_config.tapping_term.modtap = 200;
-    user_config.tapping_term.gqt = 125;
-    user_config.tapping_term.shift_gqt = 50;
+    #define X(name, def) user_config.tapping_term.name = (def);
+    TAPPING_TERMS(X)
+    #undef X
     eeconfig_init_keymap();
     eeconfig_update_user_datablock_handler(&user_config, 0, sizeof(user_config));
 }
@@ -412,3 +413,44 @@ void housekeeping_task_user(void) {
         status_leds_task();
         housekeeping_task_keymap();
 }
+
+#ifdef RAW_ENABLE
+#include "raw_hid.h"
+
+enum { TERM_GET = 1, TERM_SET, TERM_SAVE, TERM_RESET };
+#define TERM_MAGIC 0x54
+#define TERM_MAX 500
+
+static const char *const term_names[] = {
+    #define X(name, def) #name,
+    TAPPING_TERMS(X)
+    #undef X
+};
+static const uint16_t term_defaults[] = {
+    #define X(name, def) (def),
+    TAPPING_TERMS(X)
+    #undef X
+};
+
+// Request:  magic, command, index, value (little endian)
+// Response: magic, command, index, value, default, count, name
+void raw_hid_receive(uint8_t *data, uint8_t length) {
+    if (data[0] != TERM_MAGIC || data[2] >= ARRAY_SIZE(term_names)) { return; }
+    uint16_t *terms = (uint16_t *)&user_config.tapping_term;
+    uint8_t   i     = data[2];
+    uint16_t  value = data[3] | (data[4] << 8);
+
+    switch (data[1]) {
+        case TERM_GET: break;
+        case TERM_SET: if (value <= TERM_MAX) { terms[i] = value; } break;
+        case TERM_SAVE: eeconfig_update_user_datablock(&user_config, 0, sizeof(user_config)); break;
+        case TERM_RESET: terms[i] = term_defaults[i]; break;
+        default: return;
+    }
+    g_tapping_term = user_config.tapping_term.base;
+
+    uint8_t reply[32] = {TERM_MAGIC, data[1], i, terms[i] & 0xFF, terms[i] >> 8, term_defaults[i] & 0xFF, term_defaults[i] >> 8, ARRAY_SIZE(term_names)};
+    strncpy((char *)&reply[8], term_names[i], sizeof(reply) - 9);
+    raw_hid_send(reply, sizeof(reply));
+}
+#endif

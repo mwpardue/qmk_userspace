@@ -315,6 +315,7 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
         case MT_STTI:
             if (record->event.pressed) {
                 increase_custom_tapping_term(&user_config.tapping_term.shift);
+                eeconfig_update_user_datablock_handler(&user_config, 0, sizeof(user_config));
                 dprintf("Shift Tapping Term = %d\n", user_config.tapping_term.shift);
             }
             return PROCESS_RECORD_RETURN_FALSE;
@@ -322,7 +323,9 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
 
         case MT_DTTI:
             if (record->event.pressed) {
-                increase_custom_tapping_term(&g_tapping_term);
+                increase_custom_tapping_term(&user_config.tapping_term.base);
+                g_tapping_term = user_config.tapping_term.base;
+                eeconfig_update_user_datablock_handler(&user_config, 0, sizeof(user_config));
                 dprintf("General Tapping Term = %d\n", g_tapping_term);
             }
             return PROCESS_RECORD_RETURN_FALSE;
@@ -358,6 +361,7 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
         case MT_STTD:
             if (record->event.pressed) {
                 decrease_custom_tapping_term(&user_config.tapping_term.shift);
+                eeconfig_update_user_datablock_handler(&user_config, 0, sizeof(user_config));
                 dprintf("Shift Tapping Term = %d\n", user_config.tapping_term.shift);
             }
             return PROCESS_RECORD_RETURN_FALSE;
@@ -365,7 +369,9 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
 
         case MT_DTTD:
             if (record->event.pressed) {
-                decrease_custom_tapping_term(&g_tapping_term);
+                decrease_custom_tapping_term(&user_config.tapping_term.base);
+                g_tapping_term = user_config.tapping_term.base;
+                eeconfig_update_user_datablock_handler(&user_config, 0, sizeof(user_config));
                 dprintf("General Tapping Term = %d\n", g_tapping_term);
             }
             return PROCESS_RECORD_RETURN_FALSE;
@@ -405,6 +411,7 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
                 dprintf("[C:<]Modtap Tapping Term:        %d\n", user_config.tapping_term.modtap);
                 dprintf("[V:M]Flowtap Tapping Term:       %d\n", user_config.tapping_term.gqt);
                 dprintf("[B:N]Flowtap Shift Tapping Term: %d\n", user_config.tapping_term.shift_gqt);
+                dprintf("[HID]SFT_Z/SFT_QUE Flow Term:   %d\n", user_config.tapping_term.shift_flow);
             }
             return PROCESS_RECORD_RETURN_FALSE;
             break;

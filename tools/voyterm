@@ -1,0 +1,87 @@
+#!/opt/homebrew/opt/qmk/libexec/bin/python
+"""View and change the Voyager's tapping terms over raw HID.
+
+voyterm                 list every term
+voyterm NAME            show one term
+voyterm NAME VALUE      set a term now (lost on unplug until saved)
+voyterm save            keep the current values
+voyterm reset [NAME]    go back to the compiled default, for one term or all
+
+Runs on the Python that Homebrew's qmk ships, which already has the hid library.
+"""
+import sys
+
+import hid
+
+VID, PID = 0x3297, 0x1977
+USAGE_PAGE, USAGE = 0xFF60, 0x61
+MAGIC = 0x54
+GET, SET, SAVE, RESET = 1, 2, 3, 4
+MAX_VALUE = 500
+
+
+def open_keyboard():
+    for info in hid.enumerate(VID, PID):
+        if info["usage_page"] == USAGE_PAGE and info["usage"] == USAGE:
+            return hid.Device(path=info["path"])
+    sys.exit("voyterm: no Voyager with raw HID found. Is it plugged in and flashed with RAW_ENABLE?")
+
+
+def ask(dev, command, index=0, value=0):
+    request = bytes([MAGIC, command, index, value & 0xFF, value >> 8])
+    dev.write(b"\x00" + request.ljust(32, b"\x00"))
+    reply = dev.read(32, 1000)
+    if len(reply) < 32 or reply[0] != MAGIC or reply[1] != command or reply[2] != index:
+        sys.exit("voyterm: no valid reply from the keyboard.")
+    return {
+        "index": index,
+        "value": int.from_bytes(reply[3:5], "little"),
+        "default": int.from_bytes(reply[5:7], "little"),
+        "count": reply[7],
+        "name": reply[8:].split(b"\x00")[0].decode(),
+    }
+
+
+def show(term):
+    print(f"{term['name']:<12}{term['value']:>4}  (default {term['default']})")
+
+
+def main(args):
+    if args and args[0] in ("-h", "--help", "help"):
+        print(__doc__.strip())
+        return
+    if len(args) > 2:
+        sys.exit("voyterm: too many arguments. Try voyterm --help.")
+
+    dev = open_keyboard()
+    first = ask(dev, GET)
+    terms = {t["name"]: t for t in [first] + [ask(dev, GET, i) for i in range(1, first["count"])]}
+
+    def find(name):
+        if name not in terms:
+            sys.exit(f"voyterm: unknown term '{name}'. Use one of: {', '.join(terms)}")
+        return terms[name]["index"]
+
+    if not args:
+        for term in terms.values():
+            show(term)
+    elif args == ["save"]:
+        ask(dev, SAVE)
+        print("Saved.")
+    elif args[0] == "reset":
+        for index in [find(args[1])] if len(args) == 2 else range(first["count"]):
+            show(ask(dev, RESET, index))
+        print("Not saved yet: run voyterm save to keep this.")
+    elif len(args) == 1:
+        find(args[0])
+        show(terms[args[0]])
+    else:
+        index = find(args[0])
+        if not args[1].isdecimal() or int(args[1]) > MAX_VALUE:
+            sys.exit(f"voyterm: value must be a whole number from 0 to {MAX_VALUE}.")
+        show(ask(dev, SET, index, int(args[1])))
+        print("Not saved yet: run voyterm save to keep this.")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

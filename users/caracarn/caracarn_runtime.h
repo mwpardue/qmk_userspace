@@ -30,6 +30,15 @@ typedef union {
 
 extern user_runtime_state_t user_runtime_state;
 
+//    field        default
+#define TAPPING_TERMS(X)                  \
+    X(base,        TAPPING_TERM)          \
+    X(modtap,      MODTAP_TAPPING_TERM)   \
+    X(shift,       SHIFT_TAPPING_TERM)    \
+    X(gqt,         MODTAP_FLOW_TERM)      \
+    X(shift_gqt,   HRM_SHIFT_FLOW_TERM)   \
+    X(shift_flow,  SHIFT_FLOW_TERM)
+
 typedef struct {
     #ifdef QUANTUM_PAINTER_ENABLE
         struct {
@@ -40,10 +49,9 @@ typedef struct {
             uint8_t os :8;
         } system;
         struct {
-            uint16_t shift;
-            uint16_t modtap;
-            uint16_t gqt;
-            uint16_t shift_gqt;
+            #define X(name, def) uint16_t name;
+            TAPPING_TERMS(X)
+            #undef X
         } tapping_term;
 } user_config_t;
 
