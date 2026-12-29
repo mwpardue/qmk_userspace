@@ -2,10 +2,12 @@
 "exec" "env" "DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib:/usr/local/lib:/usr/lib" "`PATH=$PATH:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin; command -v qmk | xargs head -1 | cut -c3-`" "$0" "$@"
 __doc__ = """View and change the Voyager's settings over raw HID, and flash it.
 
-voyterm                    list every tapping term
+voyterm                    list every tapping term and the auto-lock time
 voyterm NAME [VALUE]       show or set one term
 voyterm info [NAME]        explain what each term does and which keys it covers
 voyterm reset [NAME]       go back to the compiled default, for one term or all
+
+voyterm auto_lock MINUTES  lock the board after this long without a key press (0 = never)
 
 voyterm rgb                show the RGB settings
 voyterm rgb effects        list the effects in this build
