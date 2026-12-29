@@ -23,20 +23,37 @@ static void set_board_lock(bool locked) {
     clear_keyboard();
 }
 
+// Letters only. A wrong key starts the word over.
+static bool password_typed(uint16_t keycode) {
+    static const char password[] = BOARD_LOCK_PASSWORD;
+    static uint8_t    position   = 0;
+
+    // A home-row mod counts as its letter, even when held.
+    keycode = get_tap_keycode(keycode);
+    if (keycode != KC_A + password[position] - 'a') { position = 0; }
+    if (keycode == KC_A + password[position] - 'a') { position++; }
+    if (password[position] != '\0') { return false; }
+    position = 0;
+    return true;
+}
+
 bool process_board_lock(uint16_t keycode, keyrecord_t *record) {
     if (keycode == BOARD_LOCK) {
-        if (record->event.pressed) { set_board_lock(!board_locked); }
+        if (record->event.pressed && !board_locked) { set_board_lock(true); }
         return false;
     }
-    return !board_locked;
+    if (!board_locked) { return true; }
+    if (record->event.pressed && password_typed(keycode)) { set_board_lock(false); }
+    return false;
 }
 
 void board_lock_task(void) {
+    uint32_t timeout = user_config.tapping_term.auto_lock * 60000UL;
     if (board_locked) {
         // Count as active, so RGB_MATRIX_TIMEOUT doesn't stop the breathing.
         uint32_t now = sync_timer_read32();
         set_activity_timestamps(now, now, now);
-    } else if (last_input_activity_elapsed() > BOARD_LOCK_TIMEOUT) {
+    } else if (timeout && last_input_activity_elapsed() > timeout) {
         set_board_lock(true);
     }
 }

@@ -8,7 +8,7 @@
 #undef LOCKING_RESYNC_ENABLE
 
 #define EECONFIG_USER_DATA_SIZE 64
-#define EECONFIG_USER_DATA_VERSION 0x5602 // Bump when user_config_t changes.
+#define EECONFIG_USER_DATA_VERSION 0x5603 // Bump when user_config_t changes.
 
 // Make it easier to work with tap hold
 #ifdef CAPSWORD_ENABLE
@@ -39,6 +39,7 @@
     #define HRM_SHIFT_FLOW_TERM 50
     #define Z_FLOW_TERM 25
     #define SLASH_FLOW_TERM 75
+    #define AUTO_LOCK_MINUTES 20 // 0 turns auto-lock off.
 #ifdef ACHORDION_ENABLE
     #define ACHORDION_TAPPING_TERM 800
 #endif
@@ -52,8 +53,8 @@
 #endif
 
 #ifdef BOARD_LOCK_ENABLE
-    #define BOARD_LOCK_TIMEOUT 1200000 // Lock after 20 minutes without a key press.
     #define BOARD_LOCK_HUE 191
+    #define BOARD_LOCK_PASSWORD "friend" // Keeps out cats, not people.
 #endif
 
 // Configure combos

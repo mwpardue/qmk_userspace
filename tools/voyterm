@@ -105,6 +105,12 @@ INFO = {
         [(0, "/")],
         "Raise it if paths turn into capitals. Lower it if ! comes out as /1.",
     ),
+    "auto_lock": (
+        "Minutes idle before the board locks (0 = never)",
+        "After this many minutes without a key press, the board ignores typing and breathes purple until you type the password.",
+        [],
+        "Raise it if it locks while you're reading or using the mouse.",
+    ),
 }
 
 
@@ -181,13 +187,14 @@ def show(term):
 
 
 def explain(name, term):
-    value = f": {term['value']} ms (default {term['default']})" if term else ""
+    unit = "min" if name == "auto_lock" else "ms"
+    value = f": {term['value']} {unit} (default {term['default']})" if term else ""
     print(f"{name}{value}")
     if name not in INFO:
         print("  No description yet. Add one to INFO in tools/voyterm.")
         return
     _, what, keys, tune = INFO[name]
-    lines = [what] + ["Keys:"]
+    lines = [what] + (["Keys:"] if keys else [])
     for extra, covered in keys:
         if term:
             when = f"{term['value'] + extra} ms"

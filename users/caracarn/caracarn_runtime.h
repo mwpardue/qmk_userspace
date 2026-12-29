@@ -39,7 +39,7 @@ typedef struct {
 
 extern hid_light_t hid_light;
 
-// Describe each term in INFO in tools/voyterm.
+// Describe each term in INFO in tools/voyterm. All in ms, except auto_lock in minutes.
 //    field        default
 #define TAPPING_TERMS(X)                  \
     X(base,        TAPPING_TERM)          \
@@ -48,7 +48,8 @@ extern hid_light_t hid_light;
     X(gqt,         MODTAP_FLOW_TERM)      \
     X(shift_gqt,   HRM_SHIFT_FLOW_TERM)   \
     X(z_flow,      Z_FLOW_TERM)           \
-    X(slash_flow,  SLASH_FLOW_TERM)
+    X(slash_flow,  SLASH_FLOW_TERM)       \
+    X(auto_lock,   AUTO_LOCK_MINUTES)
 
 typedef struct {
     #ifdef QUANTUM_PAINTER_ENABLE
