@@ -1,5 +1,6 @@
-#!/opt/homebrew/opt/qmk/libexec/bin/python
-"""View and change the Voyager's settings over raw HID, and flash it.
+#!/bin/sh
+"exec" "env" "DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib:/usr/local/lib:/usr/lib" "`command -v qmk | xargs head -1 | cut -c3-`" "$0" "$@"
+__doc__ = """View and change the Voyager's settings over raw HID, and flash it.
 
 voyterm                    list every tapping term
 voyterm NAME [VALUE]       show or set one term
@@ -22,8 +23,8 @@ voyterm flash              run qmk flash, entering the bootloader once the build
 voyterm boot               enter the bootloader
 
 Changes apply right away and are lost on unplug until saved. FILE defaults to
-tools/voyager.toml. Runs on the Python that Homebrew's qmk ships, which already has the
-hid library.
+tools/voyager.toml. Runs on the Python that qmk uses, which already has the hid
+module. That module needs the hidapi library: brew install hidapi.
 """
 import colorsys
 import os
@@ -36,7 +37,10 @@ import time
 import tomllib
 from pathlib import Path
 
-import hid
+try:
+    import hid
+except ImportError as error:
+    sys.exit(f"voyterm: {error}\nIf the hidapi library is missing, run: brew install hidapi")
 
 VID, PID = 0x3297, 0x1977
 USAGE_PAGE, USAGE = 0xFF60, 0x61
