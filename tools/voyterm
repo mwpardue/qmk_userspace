@@ -1,5 +1,5 @@
 #!/bin/sh
-"exec" "env" "DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib:/usr/local/lib:/usr/lib" "`command -v qmk | xargs head -1 | cut -c3-`" "$0" "$@"
+"exec" "env" "DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib:/usr/local/lib:/usr/lib" "`PATH=$PATH:$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin; command -v qmk | xargs head -1 | cut -c3-`" "$0" "$@"
 __doc__ = """View and change the Voyager's settings over raw HID, and flash it.
 
 voyterm                    list every tapping term
