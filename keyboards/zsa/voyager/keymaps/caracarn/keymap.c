@@ -119,7 +119,7 @@ const uint16_t PROGMEM play_combo[]         = {KC_X,        KC_C,      KC_V,    
 const uint16_t PROGMEM mnext_combo[]        = {KC_C,        KC_V,                         COMBO_END};
 const uint16_t PROGMEM hex_combo[]          = {KC_X,        KC_DOT,                       COMBO_END};
 const uint16_t PROGMEM function_combo[]     = {SM_ESC,      KC_EQL,                       COMBO_END};
-const uint16_t PROGMEM lock_combo[]         = {SM_ESC,      KC_X,      KC_DOT,   KC_EQL,  COMBO_END};
+const uint16_t PROGMEM lock_combo[]         = {LIL_THM,     SM_ESC,                       COMBO_END};
 
 combo_t key_combos[] = {
   [CM_CAPS] = COMBO(capsword_combo,     CW_TOGG),
