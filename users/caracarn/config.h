@@ -51,6 +51,11 @@
     #define CUSTOM_ONESHOT_TIMEOUT 2000
 #endif
 
+#ifdef BOARD_LOCK_ENABLE
+    #define BOARD_LOCK_TIMEOUT 1200000 // Lock after 20 minutes without a key press.
+    #define BOARD_LOCK_HUE 191
+#endif
+
 // Configure combos
 #ifdef COMBO_ENABLE
     #define COMBO_TERM 40

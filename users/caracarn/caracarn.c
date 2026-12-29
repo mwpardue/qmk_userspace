@@ -112,6 +112,10 @@ __attribute__ ((weak)) void matrix_scan_keymap(void) {
 }
 
 void matrix_scan_user(void) {
+#ifdef BOARD_LOCK_ENABLE
+    board_lock_task();
+#endif
+
 #ifdef CASEMODE_ENABLE
   caps_word_idle_timer();
 #endif
@@ -249,6 +253,11 @@ static void status_leds_task(void) {
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
 dlog_record(keycode, record);
+
+#ifdef BOARD_LOCK_ENABLE
+    // First, so nothing below sees a key press while locked.
+    if (!process_board_lock(keycode, record)) { return false; }
+#endif
 
 #ifdef CUSTOM_LEADER_ENABLE
   if (!process_leader(keycode, record)) { return false; }

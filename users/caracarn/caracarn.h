@@ -14,6 +14,10 @@ uint32_t eeconfig_read_user_datablock_handler(void *data, uint8_t offset, uint8_
 // bool lcd_dirty;
 
 
+#ifdef BOARD_LOCK_ENABLE
+    #include "features/board_lock.h"
+#endif
+
 #ifdef TAP_DANCE_ENABLE
     #include "features/tapdance.h"
 #endif

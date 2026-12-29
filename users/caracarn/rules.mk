@@ -16,6 +16,12 @@ ifeq ($(strip $(SECRETS_ENABLE)), yes)
     OPT_DEFS += -DSECRETS_ENABLE
 endif
 
+BOARD_LOCK_ENABLE ?= no
+ifeq ($(strip $(BOARD_LOCK_ENABLE)), yes)
+    SRC += $(USER_PATH)/features/board_lock.c
+    OPT_DEFS += -DBOARD_LOCK_ENABLE
+endif
+
 COMBO_ENABLE ?= no
 ifeq ($(strip $(COMBO_ENABLE)), yes)
     SRC += $(USER_PATH)/features/combos.c

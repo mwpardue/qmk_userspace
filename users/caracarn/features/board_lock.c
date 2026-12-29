@@ -1,0 +1,51 @@
+#include "caracarn.h"
+#include "features/board_lock.h"
+#include "modules/mwpardue/casemodes/casemodes.h"
+#include "modules/mwpardue/super_leader/super_leader.h"
+#include "sync_timer.h"
+#include "lib/lib8tion/lib8tion.h"
+
+static bool board_locked = false;
+
+bool is_board_locked(void) { return board_locked; }
+
+static void set_board_lock(bool locked) {
+    board_locked = locked;
+    if (!locked) { return; }
+    // Modules see keys before the lock does, so stop any that could still type.
+    super_leader_cancel();
+    disable_xcase();
+    caps_word_off();
+    // Releases of held keys are dropped while locked, so let go of everything now.
+    clear_oneshot_mods();
+    clear_oneshot_locked_mods();
+    layer_clear();
+    clear_keyboard();
+}
+
+bool process_board_lock(uint16_t keycode, keyrecord_t *record) {
+    if (keycode == BOARD_LOCK) {
+        if (record->event.pressed) { set_board_lock(!board_locked); }
+        return false;
+    }
+    return !board_locked;
+}
+
+void board_lock_task(void) {
+    if (board_locked) {
+        // Count as active, so RGB_MATRIX_TIMEOUT doesn't stop the breathing.
+        uint32_t now = sync_timer_read32();
+        set_activity_timestamps(now, now, now);
+    } else if (last_input_activity_elapsed() > BOARD_LOCK_TIMEOUT) {
+        set_board_lock(true);
+    }
+}
+
+void rgb_board_lock(uint8_t led_min, uint8_t led_max) {
+    // One breath takes about 3 seconds.
+    uint8_t breath = abs8(sin8(g_rgb_timer / 24) - 128) * 2;
+    RGB     rgb    = hsv_to_rgb((HSV){BOARD_LOCK_HUE, 255, scale8(breath, rgb_matrix_get_val())});
+    for (uint8_t i = led_min; i < led_max; i++) {
+        rgb_matrix_set_color(i, rgb.r, rgb.g, rgb.b);
+    }
+}

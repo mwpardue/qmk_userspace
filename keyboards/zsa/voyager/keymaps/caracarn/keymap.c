@@ -107,7 +107,8 @@ enum combos {
     CM_PLAY,
     CM_NEXT,
     CM_HEX,
-    CM_FUNC
+    CM_FUNC,
+    CM_LOCK
 };
 
 
@@ -118,6 +119,7 @@ const uint16_t PROGMEM play_combo[]         = {KC_X,        KC_C,      KC_V,    
 const uint16_t PROGMEM mnext_combo[]        = {KC_C,        KC_V,                         COMBO_END};
 const uint16_t PROGMEM hex_combo[]          = {KC_X,        KC_DOT,                       COMBO_END};
 const uint16_t PROGMEM function_combo[]     = {SM_ESC,      KC_EQL,                       COMBO_END};
+const uint16_t PROGMEM lock_combo[]         = {SM_ESC,      KC_X,      KC_DOT,   KC_EQL,  COMBO_END};
 
 combo_t key_combos[] = {
   [CM_CAPS] = COMBO(capsword_combo,     CW_TOGG),
@@ -126,7 +128,8 @@ combo_t key_combos[] = {
   [CM_PLAY] = COMBO(play_combo,         KC_MPLY),
   [CM_NEXT] = COMBO(mnext_combo,        KC_MNXT),
   [CM_HEX]  = COMBO(hex_combo,          TOHEX),
-  [CM_FUNC] = COMBO(function_combo,     TOFUN)
+  [CM_FUNC] = COMBO(function_combo,     TOFUN),
+  [CM_LOCK] = COMBO(lock_combo,         BOARD_LOCK)
 };
 
 bool caps_word_press_user(uint16_t keycode) {

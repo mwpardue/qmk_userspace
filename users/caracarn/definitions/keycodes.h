@@ -90,6 +90,10 @@ enum {
 #endif
 
 
+#ifdef BOARD_LOCK_ENABLE
+    BOARD_LOCK,
+#endif
+
     CUSTOM_KEYCODE_END
 };
 

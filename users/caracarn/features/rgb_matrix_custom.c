@@ -84,6 +84,13 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
     bool isOneShotGui       = get_oneshot_mods() & MOD_MASK_GUI;
     // bool isXcase = (xcase_state == XCASE_WAIT) || (xcase_state == XCASE_ON);
 
+#ifdef BOARD_LOCK_ENABLE
+    if (is_board_locked()) {
+        rgb_board_lock(led_min, led_max);
+        return false;
+    }
+#endif
+
     if (!rgb_matrix_indicators_advanced_keymap(led_min, led_max)) {
             return false;
         }
