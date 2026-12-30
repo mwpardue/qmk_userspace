@@ -13,7 +13,7 @@ voyterm rgb                show the RGB settings
 voyterm rgb effects        list the effects in this build
 voyterm rgb effect NAME    pick an effect
 voyterm rgb FIELD VALUE    set hue, sat, val or speed, 0 to 255
-voyterm rgb on|off         turn the lighting on or off
+voyterm rgb on|off         turn the lighting on or off (off hides the lock flash and tints too)
 
 voyterm light COLOR|off    tint the whole board, e.g. ff5c57 (never saved)
 

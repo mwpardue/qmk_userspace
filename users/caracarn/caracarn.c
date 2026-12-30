@@ -28,6 +28,11 @@ void keyboard_post_init_user(void) {
     dprintln("keyboard_post_init_user");
     if (!eeconfig_is_user_datablock_valid()) { eeconfig_init_user(); }
     g_tapping_term = user_config.tapping_term.base;
+
+    // The Voyager turns RGB on at every boot, so turn it back off if that is how it was saved.
+    rgb_config_t saved;
+    eeconfig_read_rgb_matrix(&saved);
+    if (!saved.enable) { rgb_matrix_disable_noeeprom(); }
 }
 
 bool layer_lock_set_user(layer_state_t locked_layers) {
@@ -262,15 +267,19 @@ static bool hid_terms(uint8_t command, uint8_t i, uint16_t value, uint8_t *reply
     return true;
 }
 
-static bool hid_rgb_set(uint8_t field, uint16_t value) {
-    if (value > UINT8_MAX) { return false; }
+static bool hid_rgb_power(bool on) {
+    rgb_matrix_set_flags_noeeprom(LED_FLAG_ALL);
+    if (on) {
+        rgb_matrix_enable_noeeprom();
+    } else {
+        rgb_matrix_disable_noeeprom();
+    }
+    return true;
+}
+
+static bool hid_rgb_field(uint8_t field, uint8_t value) {
     hsv_t hsv = rgb_matrix_get_hsv();
     switch (field) {
-        case HID_RGB_POWER:
-            // Flags, not enable: the Voyager turns enable back on at boot.
-            rgb_matrix_set_flags_noeeprom(value ? LED_FLAG_ALL : LED_FLAG_NONE);
-            if (!value) { rgb_matrix_set_color_all(0, 0, 0); }
-            return true;
         case HID_RGB_EFFECT:
             if (value < 1 || value >= RGB_MATRIX_EFFECT_MAX) { return false; }
             rgb_matrix_mode_noeeprom(value);
@@ -283,10 +292,21 @@ static bool hid_rgb_set(uint8_t field, uint16_t value) {
     return false;
 }
 
+static bool hid_rgb_set(uint8_t field, uint16_t value) {
+    if (value > UINT8_MAX) { return false; }
+    if (field == HID_RGB_POWER) { return hid_rgb_power(value); }
+    // QMK ignores changes while RGB is off.
+    bool enabled             = rgb_matrix_config.enable;
+    rgb_matrix_config.enable = true;
+    bool ok                  = hid_rgb_field(field, value);
+    rgb_matrix_config.enable = enabled;
+    return ok;
+}
+
 // Reply: power, effect, hue, sat, val, speed, effect count
 static void hid_rgb_state(uint8_t *reply) {
     hsv_t hsv = rgb_matrix_get_hsv();
-    reply[3]  = rgb_matrix_get_flags() != LED_FLAG_NONE;
+    reply[3]  = rgb_matrix_is_enabled() && rgb_matrix_get_flags() != LED_FLAG_NONE;
     reply[4]  = rgb_matrix_get_mode();
     reply[5]  = hsv.h;
     reply[6]  = hsv.s;
