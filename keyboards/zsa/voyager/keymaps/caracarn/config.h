@@ -20,8 +20,6 @@
     #define CONFIG_USER_H
 #endif
 
-/* Select hand configuration */
-
 #undef FORCE_NKRO
 #define FORCE_NKRO
 
@@ -31,17 +29,11 @@
 
 #define VOYAGER
 #define VOYAGER_USER_LEDS
-/*#define ACTION_DEBUG*/
 
 #define CAPS_WORD_INVERT_ON_SHIFT
 #define CAPS_WORD_IDLE_TIMEOUT 5000
 
 #define SELECT_WORD_OS_MAC
-
-
-#ifdef COMBO_ENABLE
-    #define COMBO_COUNT 11
-#endif
 
 #ifdef RGB_MATRIX_ENABLE
     #define RGB_MATRIX_KEYPRESSES // reacts to keypresses
@@ -49,8 +41,6 @@
     #define RGB_DISABLE_WHEN_USB_SUSPENDED  // turn off effects when suspended
     #define RGB_MATRIX_FRAMEBUFFER_EFFECTS
     #define RGB_MATRIX_MODE_NAME_ENABLE
-    /*#define RGB_MATRIX_LED_PROCESS_LIMIT (RGB_MATRIX_LED_COUNT + 4) / 5 // limits the number of LEDs to process in an animation per task run (increases keyboard responsiveness)*/
-    /*#define RGB_MATRIX_LED_FLUSH_LIMIT 16 // limits in milliseconds how frequently an animation will update the LEDs. 16 (16ms) is equivalent to limiting to 60fps (increases keyboard responsiveness)*/
     #ifdef RGB_MATRIX_MAXIMUM_BRIGHTNESS
         #undef RGB_MATRIX_MAXIMUM_BRIGHTNESS
             #define RGB_MATRIX_MAXIMUM_BRIGHTNESS 255 // limits maximum brightness of LEDs to 150 out of 255. Higher may cause the controller to crash.
@@ -66,7 +56,6 @@
     #define RGB_MATRIX_DEFAULT_MODE RGB_MATRIX_SOLID_REACTIVE_SIMPLE
     #define RGB_MATRIX_DEFAULT_HUE 87
     #define RGB_MATRIX_DEFAULT_SAT 205
-
 
 #undef ENABLE_RGB_MATRIX_CYCLE_LEFT_RIGHT
 #undef ENABLE_RGB_MATRIX_GRADIENT_UP_DOWN
@@ -114,43 +103,7 @@
 #undef ENABLE_RGB_MATRIX_SOLID_REACTIVE_SIMPLE
 #undef ENABLE_RGB_MATRIX_SOLID_REACTIVE_CROSS
 #undef ENABLE_RGB_MATRIX_SOLID_REACTIVE_MULTICROSS
-#undef ENABLE_RGB_MATRIX_SPLASH
-#undef ENABLE_RGB_MATRIX_CYCLE_LEFT_RIGHT
-#undef ENABLE_RGB_MATRIX_CYCLE_OUT_IN_DUAL
-#undef ENABLE_RGB_MATRIX_DUAL_BEACON
-#undef ENABLE_RGB_MATRIX_HUE_PENDULUM
-#undef ENABLE_RGB_MATRIX_HUE_WAVE
-#undef ENABLE_RGB_MATRIX_SOLID_REACTIVE_NEXUS
-#undef ENABLE_RGB_MATRIX_SOLID_REACTIVE_MULTINEXUS
-#undef ENABLE_RGB_MATRIX_MULTISPLASH
-#undef ENABLE_RGB_MATRIX_SOLID_SPLASH
-#undef ENABLE_RGB_MATRIX_SOLID_MULTISPLASH
-#undef ENABLE_RGB_MATRIX_ALPHAS_MODS
-#undef ENABLE_RGB_MATRIX_GRADIENT_UP_DOWN
-#undef ENABLE_RGB_MATRIX_GRADIENT_LEFT_RIGHT
-#undef ENABLE_RGB_MATRIX_BAND_SAT
-#undef ENABLE_RGB_MATRIX_BAND_VAL
-#undef ENABLE_RGB_MATRIX_BAND_PINWHEEL_SAT
-#undef ENABLE_RGB_MATRIX_BAND_PINWHEEL_VAL
-#undef ENABLE_RGB_MATRIX_BAND_SPIRAL_SAT
-#undef ENABLE_RGB_MATRIX_BAND_SPIRAL_VAL
-#undef ENABLE_RGB_MATRIX_CYCLE_ALL
-#undef ENABLE_RGB_MATRIX_CYCLE_UP_DOWN
-#undef ENABLE_RGB_MATRIX_RAINBOW_MOVING_CHEVRON
-#undef ENABLE_RGB_MATRIX_CYCLE_OUT_IN
-#undef ENABLE_RGB_MATRIX_CYCLE_PINWHEEL
-#undef ENABLE_RGB_MATRIX_CYCLE_SPIRAL
-#undef ENABLE_RGB_MATRIX_RAINBOW_BEACON
-#undef ENABLE_RGB_MATRIX_RAINBOW_PINWHEELS
-#undef ENABLE_RGB_MATRIX_RAINDROPS
-#undef ENABLE_RGB_MATRIX_JELLYBEAN_RAINDROPS
-#undef ENABLE_RGB_MATRIX_PIXEL_FRACTAL
-#undef ENABLE_RGB_MATRIX_PIXEL_FLOW
-#undef ENABLE_RGB_MATRIX_PIXEL_RAIN
 #undef ENABLE_RGB_MATRIX_DIGITAL_RAIN
-#undef ENABLE_RGB_MATRIX_SOLID_REACTIVE
-#undef ENABLE_RGB_MATRIX_SOLID_REACTIVE_CROSS
-#undef ENABLE_RGB_MATRIX_SOLID_REACTIVE_MULTICROSS
 
 #define ENABLE_RGB_MATRIX_SOLID
 #define ENABLE_RGB_MATRIX_BREATHING
@@ -162,41 +115,4 @@
 #define ENABLE_RGB_MATRIX_DIGITAL_RAIN
 #define ENABLE_RGB_MATRIX_RAINBOW_MOVING_CHEVRON
 
-#define HSV_AQUA 93, 250, 200
-
-#ifdef RGB_MATRIX_CUSTOM_ENABLED
-    #define FUNCTION_UNDERGLOW HSV_RED
-    #define HEX_UNDERGLOW HSV_PURPLE
-
-    #define XCASE_ON_STRONG_INDICATOR HSV_PURPLE
-    #define XCASE_WAIT_STRONG_INDICATOR HSV_GREEN
-    #define XCASE_WAIT_INDICATOR HSV_YELLOW
-    #define XCASE_ON_INDICATOR HSV_BLUE
-    #define CAPS_LOCK_INDICATOR HSV_RED
-    #define SHIFT_INDICATOR HSV_ORANGE
-    #define CTRL_INDICATOR HSV_PINK
-#endif //RGB_MATRIX_LEDMAPS_ENABLED
-
 #endif
-
-/*#   define SPLIT_LAYER_STATE_ENABLE*/
-/*#   define SPLIT_LED_STATE_ENABLE*/
-/*#   define SPLIT_MODS_ENABLE*/
-/**/
-#define HSV_HAMMERHEAD 118, 255, 255
-// Menu Header Colors
-#define CLR_MENU_FG HSV_BLACK
-#define CLR_MENU_BG painter_get_hue(true), painter_get_sat(true), painter_get_val(true)
-
-// Selected Menu Item Colors
-/*#define CLR_SEL_BG HSV_YELLOW*/
-#define CLR_SEL_BG painter_get_hue(false), painter_get_sat(false), painter_get_val(false)
-#define CLR_SEL_FG HSV_BLACK
-
-// Unselected Menu Item Colors
-#define CLR_IDL_BG HSV_BLACK
-#define CLR_IDL_FG painter_get_hue(true), painter_get_sat(true), painter_get_val(true)
-
-// Theme Colors
-#define CLR_THM1 HSV_WHITE
-#define CLR_THM2 painter_get_hue(true), painter_get_sat(true), painter_get_val(true)

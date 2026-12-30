@@ -4,10 +4,8 @@
 #include "features/custom_shortcuts.h"
 #include "modules/mwpardue/casemodes/casemodes.h"
 
-
 uint8_t smart_mods = 0;
 extern enum xcase_state xcase_state;
-// extern bool caps_word_on;
 extern uint16_t idle_timer;
 
 bool should_send_ctrl(bool isWindowsOrLinux, bool isOneShotShift) {
@@ -19,13 +17,9 @@ process_record_result_t process_smart_thumb_keys(uint16_t keycode, keyrecord_t *
     bool isOneShotShift       = get_oneshot_mods() & MOD_MASK_SHIFT || isOneShotLockedShift;
     bool isOneShotCtrl        = get_oneshot_mods() & MOD_MASK_CTRL || get_oneshot_locked_mods() & MOD_MASK_CTRL;
     bool isOneShotAlt         = get_oneshot_mods() & MOD_MASK_ALT || get_oneshot_locked_mods() & MOD_MASK_ALT;
-    // bool isOneShotGui         = get_oneshot_mods() & MOD_MASK_GUI || get_oneshot_locked_mods() & MOD_MASK_GUI;
     bool isCtrl               = get_mods() & MOD_MASK_CTRL || isOneShotCtrl;
     bool isShift               = get_mods() & MOD_MASK_SHIFT || isOneShotShift || isOneShotLockedShift;
     bool isAlt               = get_mods() & MOD_MASK_ALT || isOneShotAlt;
-    // bool isGui               = get_mods() & MOD_MASK_GUI || isOneShotGui;
-
-
 
     switch (keycode) {
         case CLOL_THM:
@@ -51,11 +45,6 @@ process_record_result_t process_smart_thumb_keys(uint16_t keycode, keyrecord_t *
             if (record->event.pressed) {
                 dprintln("XCTHUM pressed");
                     caps_word_on();
-                // if (xcase_state == XCASE_ON || xcase_state == XCASE_WAIT) {
-                //     disable_xcase();
-                // } else {
-                //     enable_xcase();
-                // }
             return PROCESS_RECORD_RETURN_FALSE;
             }
             break;
@@ -106,7 +95,6 @@ process_record_result_t process_smart_thumb_keys(uint16_t keycode, keyrecord_t *
                         dprintln("caps_lock");
                         return PROCESS_RECORD_RETURN_FALSE;
                     }
-
 
                     if (isAlt) {
                         caps_word_on();
@@ -169,7 +157,6 @@ process_record_result_t process_smart_thumb_keys(uint16_t keycode, keyrecord_t *
                     dprintln("caps_lock");
                     return PROCESS_RECORD_RETURN_FALSE;
                 }
-
 
                 if (isAlt) {
                     caps_word_on();

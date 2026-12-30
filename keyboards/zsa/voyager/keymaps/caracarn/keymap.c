@@ -29,24 +29,12 @@ const key_override_t alternate_delete_key_override = {
     .trigger                    = SFT_BSP,                                                     //
     .replacement                = KC_DEL,                                                     //
     .enabled                    = NULL};
-//
-// const key_override_t colon_override = {
-//     .trigger_mods               = MOD_BIT(KC_LSFT),                       //
-//     .layers                     = ~0,                                          //
-//     .suppressed_mods            = MOD_BIT(KC_LSFT),                       //
-//     .options                    = ko_option_no_unregister_on_other_key_down,                 //
-//     .trigger                    = RHM_SCN,                                                     //
-//     .replacement                = KC_SCLN,                                                     //
-//     .enabled                    = NULL};
-//
-// // // This globally defines all key overrides to be used
 const key_override_t *key_overrides[] = {
 	&delete_key_override,
     &alternate_delete_key_override
 };
 
 bool terminate_case_modes(uint16_t keycode, const keyrecord_t *record) {
-        // keycode = extract_base_tapping_keycode(keycode);
         switch (keycode) {
             // Keycodes to ignore (don't disable caps word)
             case KC_A ... KC_Z:
@@ -110,7 +98,6 @@ enum combos {
     CM_FUNC,
     CM_LOCK
 };
-
 
 const uint16_t PROGMEM capsword_combo[]     = {LHM_D,       RHM_K,                        COMBO_END};
 const uint16_t PROGMEM mtlogin2_combo[]     = {LIL_THM,     LQM_S,     LHM_D,             COMBO_END};
@@ -208,11 +195,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 ),
 
 [_NAVIGATION] = LAYOUT(
-    // _______, _______, _______, TD_SSFL, TD_SNIP, SS_WIN,                                            _______, _______, _______, _______, _______, KC_VOLU,
-    // KC_TAB,  APP_L,   MON_L,   MON_U,   MON_R,   APP_R,    		                                    _______, SELWBAK, SELWORD, _______, _______, KC_VOLD,
-    // KC_BSPC, OSMLCTL, OSMLALT, OSMLSFT, OSMLGUI, _______,                                           KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, XCASE,   KC_MUTE,
-    // QK_LLCK, TAB_DWN, TAB_UP,  TD_COPY, TD_PAST, _______,                                           KC_HOME, KC_PGDN, KC_PGUP, KC_END,  _______, _______,
-    //                                                       _______, _______,      _______, KC_SPC
     _______, _______, _______, TD_SSFL, TD_SNIP, SS_WIN,                                            _______, _______, _______, _______, _______, KC_VOLU,
     KC_TAB,  APP_L,   MON_L,   MON_U,   MON_R,   APP_R,    		                                    _______, SELWBAK, SELWORD, _______, _______, KC_VOLD,
     KC_BSPC, OSMLCTL, OSMLALT, OSMLSFT, OSMLGUI, _______,                                           KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, XCASE,   KC_MUTE,
@@ -221,11 +203,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 ),
 
 [_NUMPAD] = LAYOUT(
-  // _______, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
-  // _______, KC_GRV,  KC_TILD, KC_LCBR, KC_RCBR, TIPS,                                                KC_EQL,  KC_7,    KC_8,    KC_9,    GH_IS,   GH_PR,
-  // _______, CTL_AT,  ALT_BSL, SFT_LPR, GUI_RPR, HTTPS,                                               KC_MINS, KC_4,    KC_5,    KC_6,    KC_DOT,  KC_COLN,
-  // QK_LLCK, KC_LT,   KC_GT,   KC_LBRC, KC_RBRC, _______,                                             KC_HASH, KC_1,    KC_2,    KC_3,    KC_SLSH, KC_BSLS,
-  //                                                       _______, _______,       _______,  KC_0
   _______, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
   _______, KC_GRV,  KC_TILD, KC_LCBR, KC_RCBR, TIPS,                                                KC_EQL,  KC_7,    KC_8,    KC_9,    GH_IS,   GH_PR,
   _______, CTL_AT,  ALT_BSL, SFT_LPR, GUI_RPR, HTTPS,                                               KC_MINS, KC_4,    KC_5,    KC_6,    KC_DOT,  KC_COLN,
@@ -234,11 +211,6 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 ),
 
 [_SYMBOL] = LAYOUT(
-  // KC_F12,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                                               KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
-  // _______, KC_LBRC, KC_RBRC, KC_LCBR, KC_RCBR, TIPS,                                                _______, KC_AMPR, KC_ASTR, KC_LPRN, KC_PERC, _______,
-  // XCASE,   KC_AT,   _______, KC_LPRN, KC_RPRN, HTTPS,                                               KC_MINS, OSMRGUI, OSMRSFT, OSMRALT, OSMRCTL, KC_DQUO,
-  // QK_LLCK, _______, _______, KC_LBRC, KC_RBRC, M_ARROW,                                             KC_EQL,  KC_CIRC, KC_AT,   KC_DLR,  KC_HASH, SM_ANON,
-  //                                                       KC_SPC, _______,         _______, _______
   KC_F12,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                                               KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
   _______, KC_GRV,  KC_TILD, KC_LCBR, KC_RCBR, TIPS,                                                _______, KC_AMPR, KC_ASTR, KC_LPRN, _______, _______,
   XCASE,   KC_AT,   KC_BSLS, KC_LPRN, KC_RPRN, HTTPS,                                               KC_MINS, KC_DLR,  KC_PERC, KC_CIRC, KC_COLN, KC_DQUO,

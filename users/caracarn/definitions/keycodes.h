@@ -34,13 +34,9 @@ enum {
     KC_SECRET_20,
 #endif
 
-
-
-
 #ifdef SMART_THUMB_KEYS_ENABLE
     XCTHUM, SMCASE,
 #endif
-
 
 #ifdef TAP_DANCE_ENABLE
     TD_COPY, TD_PAST, TD_SSFL, TD_SNIP, TD_SSEL,
@@ -69,11 +65,9 @@ enum {
     LLOCK,
 #endif
 
-
 #ifdef RGB_MATRIX_ENABLE
     RGB_CHG, RGB_MDT, TB_MENU, MENU_AD, MENU_MD, MENU_MU, MENU_AU, RGB_SLD, RGB_REC,
 #endif
-
 
 #ifdef BOARD_LOCK_ENABLE
     BOARD_LOCK, MAC_LOCK,

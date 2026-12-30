@@ -15,7 +15,6 @@ void clear_locked_and_oneshot_mods(void) {
         unregister_mods(MOD_RALT);
         unregister_mods(MOD_LGUI);
     }
-//    dyn_macro_reset();
 }
 
 select_word_t select_word = {.state = STATE_NONE};
@@ -83,7 +82,6 @@ process_record_result_t process_select_word(uint16_t keycode, keyrecord_t* recor
         case STATE_LINE_SELECTED:
             if (keycode != MC_SELW && record->event.pressed) {
                 unregister_mods(MOD_LSFT);
-                // tap_code(KC_RGHT);
                 select_word.state = STATE_NONE;
                 return PROCESS_RECORD_CONTINUE;
             }

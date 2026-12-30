@@ -7,15 +7,6 @@ static td_tap_t tap_state = {
     .state = TD_NONE
 };
 
-
-// tap_dance_action_t tap_dance_actions[] = {
-//     [TDCOPY] = ACTION_TAP_DANCE_FN(td_copy),
-//     [TDPASTE] = ACTION_TAP_DANCE_FN(td_paste),
-//     [SS_FULL] = ACTION_TAP_DANCE_FN(td_screenshot_full),
-//     [SS_SNIP] = ACTION_TAP_DANCE_FN(td_screenshot_snippet),
-//     [SS_SSEL] = ACTION_TAP_DANCE_FN(td_smart_select),
-// };
-
 __attribute__ ((weak)) td_state_t dance_state(tap_dance_state_t *state) {
     if (state->count == 1) {
         if (state->interrupted || !state->pressed) return TD_SINGLE_TAP;
@@ -38,7 +29,6 @@ __attribute__ ((weak)) td_state_t dance_state(tap_dance_state_t *state) {
         else return TD_TRIPLE_HOLD;
     } else return TD_UNKNOWN;
 };
-
 
 void td_copy(tap_dance_state_t *state, void *user_data) {
     tap_state.state = dance_state(state);

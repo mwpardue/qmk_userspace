@@ -2,14 +2,10 @@
 #include "features/tapdance.h"
 #include "modules/mwpardue/casemodes/casemodes.h"
 
-
 #include "caracarn_runtime.h"
-
-
 
 user_config_t user_config;
 hid_light_t   hid_light;
-
 
 bool capslock_state = false;
 extern bool is_launching;
@@ -25,7 +21,6 @@ uint32_t eeconfig_read_user_datablock_handler(void *data, uint8_t offset, uint8_
 }
 
 void keyboard_pre_init_user(void) {
-  // Set our LED pin as output
   eeconfig_read_user_datablock_handler(&user_config, 0, sizeof(user_config));
 }
 
@@ -78,16 +73,10 @@ void matrix_scan_user(void) {
     board_lock_task();
 #endif
 
-
-
-
-
     matrix_scan_keymap();
 }
 
-
 // Process record
-
 
 #ifdef DYNAMIC_MACRO_ENABLE
 bool dynamic_macro_record_start_user(int8_t direction) {
@@ -101,29 +90,9 @@ bool dynamic_macro_record_end_user(int8_t direction) {
 }
 #endif
 
-///////////////////////////////////////////////////////////////////////////////
 // Debug logging
-///////////////////////////////////////////////////////////////////////////////
 #if !defined(NO_DEBUG) && defined(COMMUNITY_MODULE_KEYCODE_STRING_ENABLE)
 #pragma message "dlog_record: enabled"
-
-// KEYCODE_STRING_NAMES_USER(
-//   KEYCODE_STRING_NAME(ARROW),
-//   KEYCODE_STRING_NAME(UPDIR),
-//   KEYCODE_STRING_NAME(STDCC),
-//   KEYCODE_STRING_NAME(USRNAME),
-//   KEYCODE_STRING_NAME(TMUXESC),
-//   KEYCODE_STRING_NAME(SRCHSEL),
-//   KEYCODE_STRING_NAME(SELWORD),
-//   KEYCODE_STRING_NAME(SELWBAK),
-//   KEYCODE_STRING_NAME(SELLINE),
-//   KEYCODE_STRING_NAME(RGBBRI),
-//   KEYCODE_STRING_NAME(RGBNEXT),
-//   KEYCODE_STRING_NAME(RGBHUP),
-//   KEYCODE_STRING_NAME(RGBHRND),
-//   KEYCODE_STRING_NAME(RGBDEF1),
-//   KEYCODE_STRING_NAME(RGBDEF2),
-// );
 
 static void dlog_record(uint16_t keycode, keyrecord_t* record) {
   if (!debug_enable) { return; }
@@ -172,9 +141,7 @@ static void status_leds_task(void) {
     STATUS_LED_3(is_xcase());
 }
 
-//
 // Begin main user loop
-//
 #ifdef BOARD_LOCK_ENABLE
 bool pre_process_record_user(uint16_t keycode, keyrecord_t *record) {
     if (record->event.pressed) { board_lock_key_pressed(); }
@@ -191,7 +158,6 @@ dlog_record(keycode, record);
     if (!process_board_lock(keycode, record)) { return false; }
 #endif
 
-
 #ifdef COMBO_ENABLE
 
     // Process combos
@@ -204,7 +170,6 @@ dlog_record(keycode, record);
             break;
     };
 #endif
-
 
 #ifdef SMART_THUMB_KEYS_ENABLE
   // Process smart thumb keys
@@ -230,7 +195,6 @@ dlog_record(keycode, record);
     };
 #endif
 
-
 #ifdef SECRETS_ENABLE
     // Process secrets
      switch (process_secrets(keycode, record)) {
@@ -255,8 +219,6 @@ dlog_record(keycode, record);
     };
 #endif
 
-
-
 #ifdef MACRO_ENABLE
     // Process macros
     switch (process_macros(keycode, record)) {
@@ -268,7 +230,6 @@ dlog_record(keycode, record);
             break;
     };
 #endif
-
 
   // If console is enabled, it will print the matrix position and status of each key pressed
 #ifdef CONSOLE_ENABLE

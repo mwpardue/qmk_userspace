@@ -4,7 +4,6 @@
 #include "features/custom_shortcuts.h"
 #include "features/tapdance.h"
 #include "caracarn_runtime.h"
-// #include "modules/getreuer/tap_flow/tap_flow.h"
 
 uint16_t get_tapping_term_result(uint16_t keycode) {
     switch (keycode) {
@@ -31,8 +30,6 @@ uint16_t get_tapping_term_result(uint16_t keycode) {
         case TD_SNIP:
         case LIR_THM:
         case CLOL_THM:
-        // case SLOR_THM:
-        // case SLOL_THM:
         case CLIR_THM:
         case CLOR_THM:
         case MEH_ESC:
@@ -100,7 +97,6 @@ uint16_t get_tapping_term_result(uint16_t keycode) {
           return user_config.tapping_term.modtap;
         case LSM_A:
         case RSM_SCN:
-        // case SFT_TAB:
         case SFT_BSP:
         case SFT_Z:
             return user_config.tapping_term.shift;
@@ -151,7 +147,6 @@ bool get_hold_on_other_key_press_result(uint16_t keycode) {
         case SFT_XCS:
         case SFT_BSL:
         case SFT_ESC:
-        // case SFT_TAB:
         case SFT_BSP:
         case SFT_Z:
         case NUM_ESC:
@@ -181,7 +176,6 @@ bool get_permissive_hold_result(uint16_t keycode) {
         case MEH_Z:
         case MEH_QUE:
         case SFT_ESC:
-        // case SFT_TAB:
         case SFT_QUO:
         case CA_Z:
         case CA_SLSH:
@@ -194,7 +188,6 @@ bool get_permissive_hold_result(uint16_t keycode) {
             return false;
     }
 }
-
 
 uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_keycode) {
     dprintln("[TAP_FLOW_CUSTOM] get_flow_tap_term.");
@@ -212,12 +205,6 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_
     }
     if (is_flow_tap_key(keycode) && is_flow_tap_key(prev_keycode)) {
         dprintln("[TAP_FLOW_CUSTOM] get_flow_tap_term->is_flow_tap_key.");
-        // switch(prev_keycode) {
-        //     case SFT_Z:
-        //     case SFT_QUE:
-        //         dprintln("get_tap_flow, prev_keycode shift case");
-        //         return 0;
-        // }
         switch(keycode) {
             case RHM_J:
             case RHM_L:
@@ -250,13 +237,8 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_
                 }
 
             case LHM_A:
-            //case LSM_D:
-            //case RSM_K:
             case LQM_S:
             case LHM_F:
-            // case RHM_J:
-            // case RHM_L:
-            //case RHM_SCN:
             case LCM_R:
             case LCM_T:
             case RCM_N:
@@ -267,15 +249,10 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_
 
             case LCM_S:
             case RCM_E:
-            // case LHM_D:
-            // case RHM_K:
-            // case SFT_TAB:
             case SFT_QUO:
                 dprintln("get_tap_flow triggered, shift gqt case");
                 return user_config.tapping_term.shift_gqt;
 
-            // case SFT_Z:
-            // case SFT_QUE:
             case LSM_A:
             case RSM_SCN:
             case NUM_Z:

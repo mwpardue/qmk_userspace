@@ -7,14 +7,8 @@
 #include "features/taphold.h"
 #include "features/secrets.h"
 
-
-
-// #ifdef CASEMODE_ENABLE
     #include "modules/mwpardue/casemodes/casemodes.h"
     #include "modules/mwpardue/super_leader/super_leader.h"
-// #endif
-
-// extern enum xcase_state xcase_state;
 
 void smart_escape(void) {
     bool isOneShotLockedShift = get_oneshot_locked_mods() & MOD_MASK_SHIFT;
@@ -22,7 +16,6 @@ void smart_escape(void) {
     bool isOneShotLockedAlt = get_oneshot_locked_mods() & MOD_MASK_ALT;
     bool isOneShotLockedGui = get_oneshot_locked_mods() & MOD_MASK_GUI;
     bool isAnyOneShotLockedMod = isOneShotLockedShift || isOneShotLockedCtrl || isOneShotLockedAlt || isOneShotLockedGui;
-    // bool isXcase = (xcase_state == XCASE_WAIT) && (xcase_state == XCASE_ON);
     bool kbFeature = is_caps_word_on() || \
         isAnyOneShotLockedMod || \
         host_keyboard_led_state().caps_lock || \
@@ -53,17 +46,7 @@ void smart_escape(void) {
 }
 
 process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *record) {
-    // bool isXcase = (xcase_state == XCASE_WAIT) && (xcase_state == XCASE_ON);
     bool isMacOS = user_config.system.os == MACOS;
-    // bool isOneShotLockedShift = get_oneshot_locked_mods() & MOD_MASK_SHIFT;
-    // bool isOneShotShift       = get_oneshot_mods() & MOD_MASK_SHIFT || isOneShotLockedShift;
-    // bool isOneShotCtrl        = get_oneshot_mods() & MOD_MASK_CTRL || get_oneshot_locked_mods() & MOD_MASK_CTRL;
-    // bool isOneShotAlt         = get_oneshot_mods() & MOD_MASK_ALT || get_oneshot_locked_mods() & MOD_MASK_ALT;
-    // bool isOneShotGui         = get_oneshot_mods() & MOD_MASK_GUI || get_oneshot_locked_mods() & MOD_MASK_GUI;
-    // bool isCtrl               = get_mods() & MOD_MASK_CTRL || isOneShotCtrl;
-    // bool isShift               = get_mods() & MOD_MASK_SHIFT || isOneShotShift || isOneShotLockedShift;
-    // bool isAlt               = get_mods() & MOD_MASK_ALT || isOneShotAlt;
-    // bool isGui               = get_mods() & MOD_MASK_GUI || isOneShotGui;
 
     switch (keycode) {
 
@@ -145,7 +128,6 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
             }
             return PROCESS_RECORD_RETURN_FALSE;
 
-
          case SEL_WRD:
             if (record->event.pressed) {
                 if (isMacOS) {
@@ -220,8 +202,6 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
                 return PROCESS_RECORD_RETURN_FALSE;
             }
         return PROCESS_RECORD_RETURN_TRUE;
-
-
 
     case MEH_ESC:
         if (record->event.pressed) {

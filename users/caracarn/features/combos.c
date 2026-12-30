@@ -2,13 +2,6 @@
 
 #include "combos.h"
 
-
-
-// extern enum xcase_state xcase_state;
-// extern bool caps_word_on;
-
-// extern os_t os;
-
     #ifndef SHORTCUTS_ENABLE
         bool should_send_ctrl(bool isWindowsOrLinux, bool isOneShotShift) {
             return (isWindowsOrLinux && !isOneShotShift) || (!isWindowsOrLinux && isOneShotShift);
@@ -62,13 +55,6 @@ uint8_t combo_ref_from_layer(uint8_t layer) {
             }
             break;
 
-        // case SM_CW:
-        //     if (record->event.pressed) {
-        //             toggle_caps_word();
-        //             return PROCESS_RECORD_RETURN_FALSE;
-        //     }
-        //     break;
-
         case SM_PAR:
             if (record->event.pressed) {
                 tap_code16(KC_LPRN);
@@ -101,9 +87,7 @@ uint8_t combo_ref_from_layer(uint8_t layer) {
             }
             break;
 
-
 }
-
 
     return PROCESS_RECORD_CONTINUE;
 }

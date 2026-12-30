@@ -12,7 +12,6 @@
 
 // Make it easier to work with tap hold
 
-
 #define FLOW_TAP_TERM 175
 
 #ifdef TAPHOLD_ENABLE
@@ -35,7 +34,6 @@
     #define SLASH_FLOW_TERM 75
     #define AUTO_LOCK_MINUTES 20 // 0 turns auto-lock off.
 
-
 #ifdef BOARD_LOCK_ENABLE
     #define BOARD_LOCK_FLASH_MS 150
     #define BOARD_LOCK_PASSWORD "friend" // Keeps out cats, not people.
@@ -57,20 +55,9 @@
 // Mouse key speed and acceleration.
 #ifdef MOUSEKEY_ENABLE
     #define MK_3_SPEED
-    // #define MK_W_OFFSET_UNMOD 5
-    // #define MK_W_INTERVAL_UNMOD 1
-    // #define MK_W_OFFSET_0 10
-    // #define MK_W_INTERVAL_0 120
-    // #define MK_W_OFFSET_1 5
-    // #define MK_W_INTERVAL_1 1
-    // #define MK_W_OFFSET_2 10
-    // #define MK_W_INTERVAL_2 20
 #endif
 
 #ifdef LAYER_LOCK_ENABLE
     #define LAYER_LOCK_IDLE_TIMEOUT 60000
 #endif
-
-
-
 

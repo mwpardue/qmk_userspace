@@ -1,5 +1,4 @@
 SRC += caracarn.c
-SRC += definitions/keycodes.c
 
 SECRETS_ENABLE ?= no
 ifeq ($(strip $(SECRETS_ENABLE)), yes)

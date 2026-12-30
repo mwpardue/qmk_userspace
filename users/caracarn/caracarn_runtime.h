@@ -60,7 +60,6 @@ _Static_assert(sizeof(user_config_t) <= EECONFIG_USER_DATA_SIZE, "User EECONFIG 
 
 extern user_config_t user_config;
 
-
 typedef enum {
     OTHER,
     MACOS,

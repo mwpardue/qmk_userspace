@@ -29,7 +29,6 @@ void rgb_matrix_set_custom_indicators(uint8_t led_min, uint8_t led_max, int led_
         }
 }
 
-//
 void set_layer_rgb_matrix(uint16_t hue, uint8_t sat, uint8_t val, uint8_t led_min, uint8_t led_max) {
     HSV hsv = {hue, sat, val};
     if (hsv.v > rgb_matrix_get_val()) {
@@ -37,7 +36,6 @@ void set_layer_rgb_matrix(uint16_t hue, uint8_t sat, uint8_t val, uint8_t led_mi
     }
 
     RGB rgb       = hsv_to_rgb(hsv);
-    // rgb_matrix_sethsv_noeeprom(hsv.h, hsv.s, hsv.v);
     for (uint8_t i = 0; i < RGB_MATRIX_LED_COUNT; i++) {
         switch (rgb_matrix_get_flags()) {
             case LED_FLAG_ALL:
@@ -72,7 +70,6 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
     bool isOneShotShift       = get_oneshot_mods() & MOD_MASK_SHIFT;
     bool isOneShotLockedGui = get_oneshot_locked_mods() & MOD_MASK_GUI;
     bool isOneShotGui       = get_oneshot_mods() & MOD_MASK_GUI;
-    // bool isXcase = (xcase_state == XCASE_WAIT) || (xcase_state == XCASE_ON);
 
 #ifdef BOARD_LOCK_ENABLE
     if (is_board_locked()) {
@@ -96,12 +93,6 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
 #ifdef RGB_MATRIX_CUSTOM_ENABLED
 
     switch (get_highest_layer(layer_state | default_layer_state)) {
-        // case _FUNCTION:
-        //     set_layer_rgb_matrix(FUNCTION_UNDERGLOW, led_min, led_max);
-        //     break;
-        // case _HEX:
-        //     set_layer_rgb_matrix(HEX_UNDERGLOW, led_min, led_max);
-        //     break;
         case _VIM:
             RGB_MATRIX_INDICATOR_SET_COLOR(26, 255, 0, 0);
             RGB_MATRIX_INDICATOR_SET_COLOR(27, 0, 0, 255);
@@ -181,13 +172,6 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
     RGB_MATRIX_INDICATOR_SET_COLOR(16, 255, 0, 0);
     RGB_MATRIX_INDICATOR_SET_COLOR(39, 255, 0, 0);
   }
-
-
-    // if (isXcase && caps_word_on) {
-    //     RGB_MATRIX_INDICATOR_SET_COLOR(24, 255, 255, 255);
-    // } else if (isXcase) {
-    //     RGB_MATRIX_INDICATOR_SET_COLOR(24, 128, 0, 128);
-    // }
 
     return false;
 }

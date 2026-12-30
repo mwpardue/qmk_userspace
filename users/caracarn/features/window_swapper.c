@@ -68,7 +68,6 @@ process_record_result_t process_window_swapper(uint16_t keycode, keyrecord_t *re
                 swapper.state = isShifted ? BROWSING_START : TABBING_START;
                 break;
         }
-        // clear_mods();
     }
 
     // Start swapper

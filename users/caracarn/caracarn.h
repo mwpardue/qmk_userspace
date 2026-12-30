@@ -9,7 +9,6 @@ void keyboard_post_init_keymap(void);
 uint32_t eeconfig_update_user_datablock_handler(const void *data, uint8_t offset, uint8_t size);
 uint32_t eeconfig_read_user_datablock_handler(void *data, uint8_t offset, uint8_t size);
 
-
 #ifdef BOARD_LOCK_ENABLE
     #include "features/board_lock.h"
 #endif
@@ -22,11 +21,6 @@ uint32_t eeconfig_read_user_datablock_handler(void *data, uint8_t offset, uint8_
     #include "features/combos.h"
 #endif
 
-
-
-
-
-
 #ifdef SMART_THUMB_KEYS_ENABLE
     #include "features/smart_thumb_keys.h"
 #endif
@@ -35,12 +29,9 @@ uint32_t eeconfig_read_user_datablock_handler(void *data, uint8_t offset, uint8_
     #include "features/secrets.h"
 #endif
 
-
 #ifdef TAPHOLD_ENABLE
     #include "features/taphold.h"
 #endif
-
-
 
 #ifdef MACRO_ENABLE
     #include "features/macros.h"
@@ -49,9 +40,6 @@ uint32_t eeconfig_read_user_datablock_handler(void *data, uint8_t offset, uint8_
 #ifdef DYNAMIC_MACRO_ENABLE
     #include "features/dynamic_macro.h"
 #endif
-
-
-
 
 #ifdef SELECT_WORD_ENABLE
     #include "features/select_word.h"
@@ -64,12 +52,5 @@ uint32_t eeconfig_read_user_datablock_handler(void *data, uint8_t offset, uint8_
 #ifdef SHORTCUTS_ENABLE
     #include "features/custom_shortcuts.h"
 #endif
-
-
-
-
-
-
-
 
 void matrix_scan_keymap(void);
