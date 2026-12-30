@@ -22,3 +22,8 @@ SEQ_KEY(p_b, (KC_P, KC_B), SEC3)
 SEQ_KEY(p_n, (KC_P, KC_N), SEC12)
 SEQ_KEY(p_m, (KC_P, KC_M), SEC2)
 SEQ_KEY(l, (KC_L), MAC_LOCK)
+// O: which OS the shortcuts are for. V: Voyager functions.
+SEQ_KEY(o_m, (KC_O, KC_M), TG_MAC)
+SEQ_KEY(o_w, (KC_O, KC_W), TG_WIN)
+SEQ_KEY(o_l, (KC_O, KC_L), TG_LIN)
+SEQ_KEY(v_e, (KC_V, KC_E), EE_CLR)

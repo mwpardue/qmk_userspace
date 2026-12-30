@@ -57,6 +57,18 @@ void smart_escape(void) {
     }
 }
 
+// Picks the keys that SELWORD and SELWBAK send.
+bool select_word_host_is_mac(void) { return user_config.system.os == MACOS; }
+
+static void set_os(os_t new_os) {
+    user_config.system.os = new_os;
+    // Save only the OS, so voyterm changes that aren't saved yet stay that way.
+    user_config_t saved;
+    eeconfig_read_user_datablock(&saved, 0, sizeof(saved));
+    saved.system.os = new_os;
+    eeconfig_update_user_datablock(&saved, 0, sizeof(saved));
+}
+
 // Mod-taps can only send basic keycodes, so shifted symbols are sent here.
 static process_record_result_t tap_symbol(keyrecord_t *record, uint16_t symbol) {
     if (record->tap.count == 0 || !record->event.pressed) { return PROCESS_RECORD_CONTINUE; }
@@ -162,6 +174,18 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
             }
             return PROCESS_RECORD_RETURN_FALSE;
         break;
+
+        case TG_MAC:
+            if (record->event.pressed) { set_os(MACOS); }
+            return PROCESS_RECORD_RETURN_FALSE;
+
+        case TG_WIN:
+            if (record->event.pressed) { set_os(WINDOWS); }
+            return PROCESS_RECORD_RETURN_FALSE;
+
+        case TG_LIN:
+            if (record->event.pressed) { set_os(LINUX); }
+            return PROCESS_RECORD_RETURN_FALSE;
 
         case ADJ_LYR:
             if (record->event.pressed) {

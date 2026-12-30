@@ -33,7 +33,7 @@
 #define CAPS_WORD_INVERT_ON_SHIFT
 #define CAPS_WORD_IDLE_TIMEOUT 5000
 
-#define SELECT_WORD_OS_MAC
+#define SELECT_WORD_OS_DYNAMIC
 
 #ifdef RGB_MATRIX_ENABLE
     #define RGB_MATRIX_KEYPRESSES // reacts to keypresses
