@@ -1,7 +1,6 @@
 #include QMK_KEYBOARD_H
 
 #include "features/tapdance.h"
-#include "features/transport_sync.h"
 #include "caracarn_runtime.h"
 
 static td_tap_t tap_state = {

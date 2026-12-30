@@ -4,18 +4,8 @@
 #include "modules/mwpardue/casemodes/casemodes.h"
 #include "modules/mwpardue/super_leader/super_leader.h"
 #include "features/secrets.h"
-#ifdef SMART_CASE_ENABLE
-    #include "features/smart_case.h"
-#endif
-#ifdef CUSTOM_LEADER_ENABLE
-    #include "features/leader.h"
-#endif
 
 extern enum xcase_state xcase_state;
-#ifdef CASEMODE_ENABLE
-    #include "casemodes.h"
-// extern bool caps_word_on;
-#endif
 
 extern led_config_t g_led_config;
 

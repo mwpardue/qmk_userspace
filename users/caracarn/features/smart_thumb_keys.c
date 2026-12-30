@@ -1,16 +1,9 @@
 #include QMK_KEYBOARD_H
 
 #include "smart_thumb_keys.h"
-#include "leader.h"
 #include "features/custom_shortcuts.h"
 #include "modules/mwpardue/casemodes/casemodes.h"
-#ifdef CASEMODE_ENABLE
-    #include "casemodes.h"
-#endif
 
-#ifdef QUANTUM_PAINTER_ENABLE
-    #include "features/qpainter.h"
-#endif
 
 uint8_t smart_mods = 0;
 extern enum xcase_state xcase_state;

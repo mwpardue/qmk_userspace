@@ -7,14 +7,7 @@
 #include "features/taphold.h"
 #include "features/secrets.h"
 
-#ifdef QMENU_ENABLE
-#include "features/qhelper.h"
-#include "features/qpainter.h"
-#endif
 
-#ifdef CUSTOM_LEADER_ENABLE
-  #include "leader.h"
-#endif
 
 // #ifdef CASEMODE_ENABLE
     #include "modules/mwpardue/casemodes/casemodes.h"
@@ -76,28 +69,6 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
 
         case SM_CW:
             if (record->event.pressed) {
-                #ifdef CASEMODE_ENABLE
-                if (isXcase || caps_word_on) {
-                    disable_xcase();
-                    disable_caps_word();
-                    return PROCESS_RECORD_RETURN_FALSE;
-                }
-                if (isCtrl || host_keyboard_led_state().caps_lock) {
-                    tap_code16(KC_CAPS);
-                }
-
-                if (isAlt) {
-                    enable_xcase();
-                }
-
-                if (isShift) {
-                    enable_caps_word();
-                }
-
-                if (!isCtrl && !isAlt && !isShift && !host_keyboard_led_state().caps_lock) {
-                    toggle_caps_word();
-                }
-                #endif
                 #ifdef CAPS_WORD_ENABLE
                     caps_word_toggle();
                 #endif
@@ -174,14 +145,6 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
             }
             return PROCESS_RECORD_RETURN_FALSE;
 
-#ifdef CUSTOM_LEADER_ENABLE
-       case PASSPAL:
-            if (record->event.pressed) {
-                  start_pass_leading();
-                }
-            return PROCESS_RECORD_RETURN_FALSE;
-            break;
-#endif
 
          case SEL_WRD:
             if (record->event.pressed) {
@@ -253,40 +216,12 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
 
         case ADJ_LYR:
             if (record->event.pressed) {
-                #ifdef QMENU_ENABLE
-                    painter_menu.state.menu_selector = 1;
-                    painter_menu.state.submenu_selector = 1;
-                    // qp_clear(lcd_surface);
-                #endif
                 layer_on(_ADJUST);
                 return PROCESS_RECORD_RETURN_FALSE;
             }
         return PROCESS_RECORD_RETURN_TRUE;
 
 
-#ifdef CUSTOM_LEADER_ENABLE
-    case NUM_PP:
-    case VIM_PP:
-        if (record->event.pressed) {
-            if (record->tap.count > 0) {
-                start_pass_leading();
-                return PROCESS_RECORD_RETURN_FALSE;
-            }
-        return PROCESS_RECORD_CONTINUE;
-        }
-    break;
-
-    case MEH_PP:
-        if (record->event.pressed) {
-        if (record->tap.count > 0) {
-            start_pass_leading();
-            return PROCESS_RECORD_RETURN_FALSE;
-        }
-        return PROCESS_RECORD_CONTINUE;
-        }
-    break;
-
-#endif
 
     case MEH_ESC:
         if (record->event.pressed) {
@@ -300,13 +235,6 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
 
         case ADJ_EXT:
             if (record->event.pressed) {
-                #ifdef QMENU_ENABLE
-                    if (user_runtime_state.kb.write_to_eeprom) {
-                        painter_sethsv(painter_get_hue(true), painter_get_sat(true), painter_get_val(true), true);
-                        painter_sethsv(painter_get_hue(false), painter_get_sat(false), painter_get_val(false), false);
-                        user_runtime_state.kb.write_to_eeprom = false;
-                    }
-                #endif
                 layer_off(_ADJUST);
                 return PROCESS_RECORD_RETURN_FALSE;
             }

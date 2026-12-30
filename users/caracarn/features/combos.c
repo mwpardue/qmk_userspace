@@ -2,27 +2,18 @@
 
 #include "combos.h"
 
-#ifdef CUSTOM_LEADER_ENABLE
-    #include "features/leader.h"
-    menu_t menu;
-#endif
 
-#ifdef CASEMODE_ENABLE
-    #include "casemodes.h"
-#endif
 
 // extern enum xcase_state xcase_state;
 // extern bool caps_word_on;
 
 // extern os_t os;
 
-#ifndef DEFAULT_MOD_ENABLE
     #ifndef SHORTCUTS_ENABLE
         bool should_send_ctrl(bool isWindowsOrLinux, bool isOneShotShift) {
             return (isWindowsOrLinux && !isOneShotShift) || (!isWindowsOrLinux && isOneShotShift);
         }
     #endif
-#endif
 
 bool get_combo_must_tap(uint16_t index, combo_t *combo) {
 
@@ -110,13 +101,6 @@ uint8_t combo_ref_from_layer(uint8_t layer) {
             }
             break;
 
-#ifdef CUSTOM_LEADER_ENABLE
-        case LEADER:
-        if (record->event.pressed) {
-                start_leading();
-        }
-        break;
-#endif
 
 }
 

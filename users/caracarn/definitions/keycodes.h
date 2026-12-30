@@ -34,25 +34,13 @@ enum {
     KC_SECRET_20,
 #endif
 
-#ifdef OS_TOGGLE_ENABLE
-    TG_MAC, TG_WIN, TG_LIN,
-#endif
 
-#ifdef CAPITALIZE_KEY_ENABLE
-    SP_CAP, CAP_KEY, SS_CAPS,
-#endif
 
-#ifdef DEFAULT_MOD_KEY_ENABLE
-    SP_MOD, DEF_MOD,
-#endif
 
 #ifdef SMART_THUMB_KEYS_ENABLE
     XCTHUM, SMCASE,
 #endif
 
-#ifdef SMART_CASE_ENABLE
-    MC_CAPS, MC_WORD, MC_CAML, MC_SNAK, MC_KBAB,
-#endif
 
 #ifdef TAP_DANCE_ENABLE
     TD_COPY, TD_PAST, TD_SSFL, TD_SNIP, TD_SSEL,
@@ -81,9 +69,6 @@ enum {
     LLOCK,
 #endif
 
-#ifdef CUSTOM_LEADER_ENABLE
-  LEADER,
-#endif
 
 #ifdef RGB_MATRIX_ENABLE
     RGB_CHG, RGB_MDT, TB_MENU, MENU_AD, MENU_MD, MENU_MU, MENU_AU, RGB_SLD, RGB_REC,

@@ -11,13 +11,7 @@
 #define EECONFIG_USER_DATA_VERSION 0x5603 // Bump when user_config_t changes.
 
 // Make it easier to work with tap hold
-#ifdef CAPSWORD_ENABLE
-    #define CAPS_WORD_IDLE_TIMEOUT 5000
-#endif
 
-#ifdef CASEMODE_ENABLE
-  #define CAPS_WORD_IDLE_TIMEOUT 5000
-#endif
 
 #define FLOW_TAP_TERM 175
 
@@ -40,17 +34,7 @@
     #define Z_FLOW_TERM 25
     #define SLASH_FLOW_TERM 75
     #define AUTO_LOCK_MINUTES 20 // 0 turns auto-lock off.
-#ifdef ACHORDION_ENABLE
-    #define ACHORDION_TAPPING_TERM 800
-#endif
-#ifdef GQT_ENABLE
-    #define GQT_TAPPING_TERM 175
-    #define SGQT_TAPPING_TERM 150
-#endif
 
-#ifdef CUSTOM_ONESHOT_MODS_ENABLE
-    #define CUSTOM_ONESHOT_TIMEOUT 2000
-#endif
 
 #ifdef BOARD_LOCK_ENABLE
     #define BOARD_LOCK_FLASH_MS 150
@@ -87,16 +71,6 @@
     #define LAYER_LOCK_IDLE_TIMEOUT 60000
 #endif
 
-#ifdef SPLIT_KEYBOARD
-    #ifdef CUSTOM_SPLIT_TRANSPORT_SYNC
-    #define SPLIT_TRANSACTION_IDS_USER RPC_ID_USER_RUNTIME_STATE_SYNC
-    #endif
-#endif
-
-#ifdef OLED_ENABLE
-    #define VIEWPORT_HEIGHT 7
-    #define VIEWPORT_WIDTH 21
-#endif
 
 
-#define QUANTUM_PAINTER_NUM_IMAGES 12
+

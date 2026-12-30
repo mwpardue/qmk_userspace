@@ -13,18 +13,12 @@ typedef union {
     // #ifdef COMMUNITY_MODULE_CASE_MODES_ENABLE
         uint8_t xcase_state :8;
         uint16_t llocked :8;
-    #ifdef CUSTOM_LEADER_ENABLE
-        uint8_t menu :8;
-    #endif // CUSTOM_LEADER_ENABLE
         bool debug_enabled :1;
         bool caps_word_on :1;
     // #endif // COMMUNITY_MODULE_CASE_MODES_ENABLE
         bool write_to_eeprom :1;
         bool dyn_recording :1;
         bool secrets_typing :1;
-    #ifdef QUANTUM_PAINTER_ENABLE
-        bool lcd_dirty :1;
-    #endif // QUANTUM_PAINTER_ENABLE
     } kb;
 } user_runtime_state_t;
 
@@ -52,11 +46,6 @@ extern hid_light_t hid_light;
     X(auto_lock,   AUTO_LOCK_MINUTES)
 
 typedef struct {
-    #ifdef QUANTUM_PAINTER_ENABLE
-        struct {
-            dual_hsv_t hsv;
-        } painter;
-    #endif // QUANTUM_PAINTER_ENABLE
         struct {
             uint8_t os :8;
         } system;
@@ -71,16 +60,6 @@ _Static_assert(sizeof(user_config_t) <= EECONFIG_USER_DATA_SIZE, "User EECONFIG 
 
 extern user_config_t user_config;
 
-#ifdef QUANTUM_PAINTER_ENABLE
-typedef struct {
-    struct {
-        uint8_t menu_selector :8;
-        uint8_t submenu_selector :8;
-    } state;
-} painter_menu_t;
-
-extern painter_menu_t painter_menu;
-#endif //  QUANTUM_PAINTER_ENABLE
 
 typedef enum {
     OTHER,

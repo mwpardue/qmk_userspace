@@ -2,28 +2,14 @@
 #include "features/tapdance.h"
 #include "modules/mwpardue/casemodes/casemodes.h"
 
-#ifdef QUANTUM_PAINTER_ENABLE
-    #include "features/qpainter.h"
-#endif
 
 #include "caracarn_runtime.h"
 
-#ifdef CUSTOM_LEADER_ENABLE
-    #include "features/leader.h"
-#endif
 
-#ifdef CAPITALIZE_KEY_ENABLE
-    #ifdef SMART_THUMB_KEYS_ENABLE
-        #error Do not enable both Capitalize Key and Smart Thumb Key
-    #endif
-#endif
 
 user_config_t user_config;
 hid_light_t   hid_light;
 
-#ifdef QUANTUM_PAINTER_ENABLE
-painter_menu_t painter_menu;
-#endif // QUANTUM_PAINTER_ENABLE
 
 bool capslock_state = false;
 extern bool is_launching;
@@ -47,25 +33,13 @@ void keyboard_post_init_user(void) {
     dprintln("keyboard_post_init_user");
     if (!eeconfig_is_user_datablock_valid()) { eeconfig_init_user(); }
     g_tapping_term = user_config.tapping_term.base;
-    #ifdef QUANTUM_PAINTER_ENABLE
-        display_post_init_user();
-    #endif
 
-    #if defined(SPLIT_KEYBOARD) && defined(SPLIT_TRANSACTION_IDS_USER)
-        keyboard_post_init_transport_sync();
-    #endif
 }
 
 void suspend_power_down_user(void) {
-    #if !defined(HLC_TFT_DISPLAY) && defined(QUANTUM_PAINTER_ENABLE)
-    display_power_down();
-    #endif
 }
 
 void suspend_wakeup_init_user(void) {
-    #if !defined(HLC_TFT_DISPLAY) && defined(QUANTUM_PAINTER_ENABLE)
-    display_power_up();
-    #endif
 }
 
 bool layer_lock_set_user(layer_state_t locked_layers) {
@@ -88,18 +62,6 @@ bool layer_lock_set_user(layer_state_t locked_layers) {
 __attribute__((weak)) void eeconfig_init_keymap(void) {}
 void                       eeconfig_init_user(void) {
     memset(&user_config, 0, sizeof(user_config_t));
-    #ifdef QUANTUM_PAINTER_ENABLE
-        user_config.painter.hsv.primary = (HSV) {
-            .h = 118,
-            .s = 255,
-            .v = 255,
-        };
-        user_config.painter.hsv.secondary = (HSV) {
-            .h = 43,
-            .s = 255,
-            .v = 255,
-        };
-    #endif
     user_config.system.os = MACOS;
     #define X(name, def) user_config.tapping_term.name = (def);
     TAPPING_TERMS(X)
@@ -116,62 +78,25 @@ void matrix_scan_user(void) {
     board_lock_task();
 #endif
 
-#ifdef CASEMODE_ENABLE
-  caps_word_idle_timer();
-#endif
 
-#ifdef CAPSWORD_ENABLE
-    caps_word_task();
-#endif
 
-#ifdef CUSTOM_ONESHOT_MODS_ENABLE
-    check_oneshot_mods_timeout();
-#endif
 
-#ifdef QMENU_ENABLE
-    qmenu_timer();
-#endif
 
     matrix_scan_keymap();
 }
 
-#ifdef QUANTUM_PAINTER_ENABLE
-    layer_state_t layer_state_set_user(layer_state_t state) {
-        dprintln("lcd_dirty layer change");
-        display_make_dirty(true);
-        return state;
-    }
-#endif
 
 // Process record
 
-#ifdef QUANTUM_PAINTER_ENABLE
-    bool led_update_user(led_t led_state) {
-        if (capslock_state != host_keyboard_led_state().caps_lock) {
-            display_make_dirty(true);
-            dprintln("caracarn lcd_dirty1");
-            capslock_state = host_keyboard_led_state().caps_lock;
-        }
-        return false;
-    }
-#endif
 
 #ifdef DYNAMIC_MACRO_ENABLE
 bool dynamic_macro_record_start_user(int8_t direction) {
     user_runtime_state.kb.dyn_recording = true;
-#ifdef QUANTUM_PAINTER_ENABLE
-        display_make_dirty(true);
-        dprintln("caracarn lcd_dirty2");
-#endif
     return true;
 }
 
 bool dynamic_macro_record_end_user(int8_t direction) {
     user_runtime_state.kb.dyn_recording = false;
-#ifdef QUANTUM_PAINTER_ENABLE
-        display_make_dirty(false);
-        dprintln("caracarn lcd_dirty3");
-#endif
     return true;
 }
 #endif
@@ -266,9 +191,6 @@ dlog_record(keycode, record);
     if (!process_board_lock(keycode, record)) { return false; }
 #endif
 
-#ifdef CUSTOM_LEADER_ENABLE
-  if (!process_leader(keycode, record)) { return false; }
-#endif
 
 #ifdef COMBO_ENABLE
 
@@ -283,9 +205,6 @@ dlog_record(keycode, record);
     };
 #endif
 
-#ifdef CAPSWORD_ENABLE
-    if (!process_caps_word(keycode, record)) { return false; }
-#endif
 
 #ifdef SMART_THUMB_KEYS_ENABLE
   // Process smart thumb keys
@@ -311,10 +230,6 @@ dlog_record(keycode, record);
     };
 #endif
 
-#ifdef CASEMODE_ENABLE
-    // Process case modes
-    if (!process_case_modes(keycode, record)) { return false; }
-#endif
 
 #ifdef SECRETS_ENABLE
     // Process secrets
@@ -340,29 +255,7 @@ dlog_record(keycode, record);
     };
 #endif
 
-#ifdef RGB_MATRIX_ENABLED
-    // Process RGB Toggle Key
-    switch (process_rgb_matrix_keys(keycode, record)) {
-        case PROCESS_RECORD_RETURN_TRUE:
-            return true;
-        case PROCESS_RECORD_RETURN_FALSE:
-            return false;
-        default:
-            break;
-    };
-#endif
 
-#ifdef QMENU_ENABLE
-    // Process RGB Toggle Key
-    switch (process_qmenu_keys(keycode, record)) {
-        case PROCESS_RECORD_RETURN_TRUE:
-            return true;
-        case PROCESS_RECORD_RETURN_FALSE:
-            return false;
-        default:
-            break;
-    };
-#endif
 
 #ifdef MACRO_ENABLE
     // Process macros
@@ -376,17 +269,6 @@ dlog_record(keycode, record);
     };
 #endif
 
-#ifdef OS_TOGGLE_ENABLE
-    // Process OS toggle
-    switch (process_os_toggle(keycode, record)) {
-        case PROCESS_RECORD_RETURN_TRUE:
-            return true;
-        case PROCESS_RECORD_RETURN_FALSE:
-            return false;
-        default:
-            break;
-    };
-#endif
 
   // If console is enabled, it will print the matrix position and status of each key pressed
 #ifdef CONSOLE_ENABLE
@@ -429,12 +311,6 @@ void housekeeping_task_user(void) {
     #ifdef RAW_ENABLE
         // Give the HID reply time to reach the host first.
         if (hid_boot_pending && timer_elapsed(hid_boot_timer) > 100) { reset_keyboard(); }
-    #endif
-    #if defined(SPLIT_KEYBOARD) && defined(SPLIT_TRANSACTION_IDS_USER)
-        housekeeping_task_transport_sync();
-    #endif
-    #ifdef QUANTUM_PAINTER_ENABLE
-        display_module_housekeeping_task_keymap();
     #endif
         status_leds_task();
         housekeeping_task_keymap();

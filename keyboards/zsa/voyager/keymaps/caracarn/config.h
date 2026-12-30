@@ -38,9 +38,6 @@
 
 #define SELECT_WORD_OS_MAC
 
-#ifdef SMART_CASE_ENABLE
-    #define CUSTOM_ONESHOT_TIMEOUT 2000
-#endif
 
 #ifdef COMBO_ENABLE
     #define COMBO_COUNT 11
