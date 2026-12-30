@@ -7,8 +7,8 @@
 
 uint16_t get_tapping_term_result(uint16_t keycode) {
     switch (keycode) {
-        case LOL_THM:
-        case LIL_THM:
+        case OL_THM:
+        case IL_THM:
             return g_tapping_term + 40;
         case OSMLSFT:
         case OSMLCTL:
@@ -18,7 +18,7 @@ uint16_t get_tapping_term_result(uint16_t keycode) {
         case TD_COPY:
         case TD_SSFL:
         case TD_SNIP:
-        case LIR_THM:
+        case IR_THM:
         case MEH_LDR:
         case VIM_X:
         case CTL_AT:
@@ -60,8 +60,8 @@ uint16_t get_quick_tap_term_result(uint16_t keycode) {
         case LQM_S:
         case LHM_F:
         case RHM_SCN:
-        case LOL_THM:
-        case LIR_THM:
+        case OL_THM:
+        case IR_THM:
             return 0;
     }
     switch (keycode) {
@@ -80,7 +80,7 @@ uint16_t get_quick_tap_term_result(uint16_t keycode) {
 
 bool get_hold_on_other_key_press_result(uint16_t keycode) {
     switch (keycode) {
-        case LOL_THM:
+        case OL_THM:
         case SFT_Z:
             // Immediately select the hold action when another key is pressed.
             return true;
@@ -115,7 +115,7 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_
     if (keycode == SFT_Z || keycode == SFT_QUE) {
         uint16_t term = keycode == SFT_Z ? user_config.tapping_term.z_flow : user_config.tapping_term.slash_flow;
         // Capitals usually follow a space; a slash in a path or a z mid-word follows another character closely.
-        if (prev_keycode == LIR_THM || prev_keycode == KC_SPC) { return 0; }
+        if (prev_keycode == IR_THM || prev_keycode == KC_SPC) { return 0; }
         switch (prev_keycode) {
             case KC_GRV:
             case KC_TILD:
@@ -140,17 +140,17 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_
 
             case LHM_D:
             case RHM_K:
-                if (prev_keycode == CA_Z || prev_keycode == LIR_THM) {
-                    dprintln("[TAP_FLOW_CUSTOM] get_flow_tap_term->prev_keycode =  CA_Z or LIR_THM case");
+                if (prev_keycode == CA_Z || prev_keycode == IR_THM) {
+                    dprintln("[TAP_FLOW_CUSTOM] get_flow_tap_term->prev_keycode =  CA_Z or IR_THM case");
                     return 0;
                 } else {
                     return user_config.tapping_term.shift_gqt;
                 }
 
-            case LIR_THM:
-                dprintln("get_tap_flow triggered, LIR_THM case");
+            case IR_THM:
+                dprintln("get_tap_flow triggered, IR_THM case");
                 if  (prev_keycode == LQM_S || prev_keycode == LHM_F) {
-                    dprintln("returning gqt for LIR_THM case");
+                    dprintln("returning gqt for IR_THM case");
                     return user_config.tapping_term.gqt;
                 } else {
                     dprintln("returning 0 TT");
@@ -196,7 +196,7 @@ bool get_chordal_hold(uint16_t tap_hold_keycode, keyrecord_t* tap_hold_record,
             break;
         case LQM_S:
             // Fast "s " rolls nest Space inside S; settle as a tap, never Alt+Space.
-            if (other_keycode == LIR_THM) {
+            if (other_keycode == IR_THM) {
                 return false;
             }
             break;

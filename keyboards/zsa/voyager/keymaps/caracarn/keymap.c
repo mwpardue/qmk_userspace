@@ -17,7 +17,7 @@
 #include "caracarn.h"
 
 const custom_shift_key_t custom_shift_keys[] = {
-  {LIL_THM, KC_DEL},
+  {IL_THM,  KC_DEL},
   {SM_GRV,  KC_GRV},
 };
 const key_override_t delete_key_override = ko_make_basic(MOD_MASK_SHIFT, KC_BSPC, KC_DEL);
@@ -51,8 +51,8 @@ bool terminate_case_modes(uint16_t keycode, const keyrecord_t *record) {
             case LHM_D:
             case RHM_K:
             case SM_ESC:
-            case LIL_THM:
-            case LIR_THM:
+            case IL_THM:
+            case IR_THM:
             dprintln("terminate_case_modes");
                 // If mod chording disable the mods
                 if (record->event.pressed && (get_mods() & MOD_MASK_SHIFT)) {
@@ -87,13 +87,13 @@ enum combos {
 };
 
 const uint16_t PROGMEM capsword_combo[]     = {LHM_D,       RHM_K,                        COMBO_END};
-const uint16_t PROGMEM mtlogin2_combo[]     = {LIL_THM,     LQM_S,     LHM_D,             COMBO_END};
+const uint16_t PROGMEM mtlogin2_combo[]     = {IL_THM,      LQM_S,     LHM_D,             COMBO_END};
 const uint16_t PROGMEM mprev_combo[]        = {KC_X,        KC_C,                         COMBO_END};
 const uint16_t PROGMEM play_combo[]         = {KC_X,        KC_C,      KC_V,              COMBO_END};
 const uint16_t PROGMEM mnext_combo[]        = {KC_C,        KC_V,                         COMBO_END};
 const uint16_t PROGMEM hex_combo[]          = {KC_X,        KC_DOT,                       COMBO_END};
 const uint16_t PROGMEM function_combo[]     = {SM_ESC,      KC_EQL,                       COMBO_END};
-const uint16_t PROGMEM lock_combo[]         = {LIL_THM,     SM_ESC,                       COMBO_END};
+const uint16_t PROGMEM lock_combo[]         = {IL_THM,      SM_ESC,                       COMBO_END};
 
 combo_t key_combos[] = {
   [CM_CAPS] = COMBO(capsword_combo,     CW_TOGG),
@@ -147,7 +147,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   KC_GRV,  KC_Q,   KC_W,    KC_E,    KC_R,    KC_T,                                                KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_MINS,
   CA_TAB,  LHM_A,  LQM_S,   LHM_D,   LHM_F,   KC_G,                                                KC_H,    RHM_J,   RHM_K,   RHM_L,   RHM_SCN, CA_QUOT,
   MEH_LDR, SFT_Z,  KC_X,    KC_C,    KC_V,    KC_B,                                                KC_N,    KC_M,    KC_COMM, KC_DOT,  SFT_QUE, MEH_BSL,
-                                                       LIL_THM,   LOL_THM,          VIM_RET, LIR_THM
+                                                       IL_THM,    OL_THM,           OR_THM,  IR_THM
                                                     // NAV/BSPC  NUM/ENTER         VIM/ENTER SYM/SPACE
 ),
 
@@ -157,7 +157,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   KC_GRV,  _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
   CA_TAB,  _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, CA_QUOT,
   MEH_LDR, SFT_Z,   KC_X,    _______, _______, _______,                                             _______, _______, _______, KC_DOT,  SFT_QUE, _______,
-                                                       _______,  LOL_THM,            VIM_RET,  _______
+                                                       _______,  OL_THM,             OR_THM,   _______
                                                     // NAV/BSPC   NUM/ENTER           ENTER   SYM/SPACE
 ),
 
@@ -167,7 +167,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   KC_GRV,  _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
   CTL_TAB, KC_A,    KC_S,    KC_D,    KC_F,    _______,                                             _______, KC_J,    KC_K,    KC_L,    KC_SCLN, CTL_QUO,
   GUI_RET, SFT_Z,   CA_X,    _______, _______, _______,                                             _______, _______, _______, CA_DOT,  SFT_QUE, GUI_BSL,
-                                                       _______,  LOL_THM,            VIM_RET,  _______
+                                                       _______,  OL_THM,             OR_THM,   _______
                                                     // NAV/BSPC   NUM/ENTER           ENTER   SYM/SPACE
 ),
 

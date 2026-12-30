@@ -51,20 +51,11 @@ enum {
     CUSTOM_KEYCODE_END
 };
 
-// Left thumb keys
-
-    // Left Inner Thumb Keys
-    #define LIL_THM LT(_NAVIGATION, KC_BSPC)
-
-    // Left Outer Thumb Keys
-    #define LOL_THM LT(_NUMPAD, KC_ENTER)
-
-// Right thumb keys
-
-    // Right Inner Thumb Keys
-    #define LIR_THM LT(_SYMBOL, KC_SPACE)
-
-    // Right Outer Thumb Keys
+// Thumb keys: Inner or Outer, Left or Right
+#define OL_THM LT(_NUMPAD, KC_ENTER)
+#define IL_THM LT(_NAVIGATION, KC_BSPC)
+#define IR_THM LT(_SYMBOL, KC_SPACE)
+#define OR_THM LT(_VIM, KC_ENTER)
 
 // Typing Layer Keys
 #define SFT_Z LSFT_T(KC_Z)
@@ -126,7 +117,6 @@ enum {
 #define CTL_TAB LCTL_T(KC_TAB)
 #define CTL_QUO RCTL_T(KC_QUOT)
 #define SM_GRV LSFT(KC_GRV)
-#define VIM_RET LT(_VIM, KC_ENTER)
 #define CTL_AT LCTL_T(KC_AT)
 #define ALT_BSL LALT_T(KC_BSLS)
 #define GUI_BSL LGUI_T(KC_BSLS)
