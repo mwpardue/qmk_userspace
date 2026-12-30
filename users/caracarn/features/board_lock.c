@@ -46,8 +46,16 @@ static bool password_typed(uint16_t keycode) {
 }
 
 bool process_board_lock(uint16_t keycode, keyrecord_t *record) {
-    if (keycode == BOARD_LOCK) {
-        if (record->event.pressed && !board_locked) { set_board_lock(true); }
+    if (keycode == BOARD_LOCK || keycode == MAC_LOCK) {
+        if (record->event.pressed && !board_locked) {
+            if (keycode == MAC_LOCK) {
+                clear_mods();
+                clear_oneshot_mods();
+                clear_oneshot_locked_mods();
+                tap_code16(LCG(KC_Q));
+            }
+            set_board_lock(true);
+        }
         return false;
     }
     if (!board_locked) { return true; }

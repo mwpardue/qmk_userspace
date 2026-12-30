@@ -91,7 +91,7 @@ enum {
 
 
 #ifdef BOARD_LOCK_ENABLE
-    BOARD_LOCK,
+    BOARD_LOCK, MAC_LOCK,
 #endif
 
     CUSTOM_KEYCODE_END
