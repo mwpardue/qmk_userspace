@@ -109,7 +109,7 @@ INFO = {
     ),
     "auto_lock": (
         "Minutes idle before the board locks (0 = never)",
-        "After this many minutes without a key press, the board ignores typing and breathes purple until you type the password.",
+        "After this many minutes without a key press, the board goes dark and ignores typing until you type the password. Any key flashes it red.",
         [],
         "Raise it if it locks while you're reading or using the mouse.",
     ),

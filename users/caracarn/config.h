@@ -53,7 +53,7 @@
 #endif
 
 #ifdef BOARD_LOCK_ENABLE
-    #define BOARD_LOCK_HUE 191
+    #define BOARD_LOCK_FLASH_MS 150
     #define BOARD_LOCK_PASSWORD "friend" // Keeps out cats, not people.
 #endif
 

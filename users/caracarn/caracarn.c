@@ -250,6 +250,13 @@ static void status_leds_task(void) {
 //
 // Begin main user loop
 //
+#ifdef BOARD_LOCK_ENABLE
+bool pre_process_record_user(uint16_t keycode, keyrecord_t *record) {
+    if (record->event.pressed) { board_lock_key_pressed(); }
+    return true;
+}
+#endif
+
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
 
 dlog_record(keycode, record);

@@ -2,15 +2,16 @@
 #include "features/board_lock.h"
 #include "modules/mwpardue/casemodes/casemodes.h"
 #include "modules/mwpardue/super_leader/super_leader.h"
-#include "sync_timer.h"
-#include "lib/lib8tion/lib8tion.h"
 
-static bool board_locked = false;
+static bool     board_locked = false;
+static bool     flashing     = false;
+static uint16_t flash_timer  = 0;
 
 bool is_board_locked(void) { return board_locked; }
 
 static void set_board_lock(bool locked) {
     board_locked = locked;
+    flashing     = false;
     if (!locked) { return; }
     // Modules see keys before the lock does, so stop any that could still type.
     super_leader_cancel();
@@ -21,6 +22,13 @@ static void set_board_lock(bool locked) {
     clear_oneshot_locked_mods();
     layer_clear();
     clear_keyboard();
+}
+
+// Every key flashes the whole board at the moment it is pressed, so the flash says nothing about the password.
+void board_lock_key_pressed(void) {
+    if (!board_locked) { return; }
+    flashing    = true;
+    flash_timer = timer_read();
 }
 
 // Letters only. A wrong key starts the word over.
@@ -49,20 +57,12 @@ bool process_board_lock(uint16_t keycode, keyrecord_t *record) {
 
 void board_lock_task(void) {
     uint32_t timeout = user_config.tapping_term.auto_lock * 60000UL;
-    if (board_locked) {
-        // Count as active, so RGB_MATRIX_TIMEOUT doesn't stop the breathing.
-        uint32_t now = sync_timer_read32();
-        set_activity_timestamps(now, now, now);
-    } else if (timeout && last_input_activity_elapsed() > timeout) {
-        set_board_lock(true);
-    }
+    if (flashing && timer_elapsed(flash_timer) >= BOARD_LOCK_FLASH_MS) { flashing = false; }
+    if (!board_locked && timeout && last_input_activity_elapsed() > timeout) { set_board_lock(true); }
 }
 
 void rgb_board_lock(uint8_t led_min, uint8_t led_max) {
-    // One breath takes about 3 seconds.
-    uint8_t breath = abs8(sin8(g_rgb_timer / 24) - 128) * 2;
-    RGB     rgb    = hsv_to_rgb((HSV){BOARD_LOCK_HUE, 255, scale8(breath, rgb_matrix_get_val())});
     for (uint8_t i = led_min; i < led_max; i++) {
-        rgb_matrix_set_color(i, rgb.r, rgb.g, rgb.b);
+        rgb_matrix_set_color(i, flashing ? rgb_matrix_get_val() : 0, 0, 0);
     }
 }
