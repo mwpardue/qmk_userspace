@@ -7,8 +7,20 @@
 #include "features/taphold.h"
 #include "features/secrets.h"
 
-    #include "modules/mwpardue/casemodes/casemodes.h"
-    #include "modules/mwpardue/super_leader/super_leader.h"
+#include "modules/mwpardue/casemodes/casemodes.h"
+#include "modules/mwpardue/super_leader/super_leader.h"
+
+void clear_locked_and_oneshot_mods(void) {
+    if (get_oneshot_locked_mods() || get_oneshot_mods()) {
+        clear_oneshot_mods();
+        clear_oneshot_locked_mods();
+        unregister_mods(MOD_LSFT);
+        unregister_mods(MOD_LCTL);
+        unregister_mods(MOD_LALT);
+        unregister_mods(MOD_RALT);
+        unregister_mods(MOD_LGUI);
+    }
+}
 
 void smart_escape(void) {
     bool isOneShotLockedShift = get_oneshot_locked_mods() & MOD_MASK_SHIFT;
@@ -45,41 +57,20 @@ void smart_escape(void) {
     }
 }
 
+// Mod-taps can only send basic keycodes, so shifted symbols are sent here.
+static process_record_result_t tap_symbol(keyrecord_t *record, uint16_t symbol) {
+    if (record->tap.count == 0 || !record->event.pressed) { return PROCESS_RECORD_CONTINUE; }
+    tap_code16(symbol);
+    return PROCESS_RECORD_RETURN_FALSE;
+}
+
 process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *record) {
-    bool isMacOS = user_config.system.os == MACOS;
+    uint8_t mods    = get_mods() | get_oneshot_mods() | get_oneshot_locked_mods();
+    bool    isCtrl  = mods & MOD_MASK_CTRL;
+    bool    isShift = mods & MOD_MASK_SHIFT;
+    bool    isAlt   = mods & MOD_MASK_ALT;
 
     switch (keycode) {
-
-        case SM_CW:
-            if (record->event.pressed) {
-                #ifdef CAPS_WORD_ENABLE
-                    caps_word_toggle();
-                #endif
-                    return PROCESS_RECORD_RETURN_FALSE;
-            }
-            break;
-
-        case SM_CAP:
-            if (record->event.pressed) {
-                    tap_code_delay(KC_CAPS, 500);
-                return PROCESS_RECORD_RETURN_FALSE;
-            }
-        return PROCESS_RECORD_RETURN_FALSE;
-        break;
-
-        case QWERTY:
-            if (record->event.pressed) {
-                dprintf("Base layer changed to QWERTY\n");
-                set_single_persistent_default_layer(_BASE);
-            }
-            return PROCESS_RECORD_RETURN_FALSE;
-
-        case COLEMAK:
-            if (record->event.pressed) {
-                set_single_persistent_default_layer(_COLEMAK_DH);
-                dprintf("Base layer changed to COLEMAK\n");
-            }
-            return PROCESS_RECORD_RETURN_FALSE;
 
         case DF_LAYR:
             if (record->event.pressed) {
@@ -128,30 +119,6 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
             }
             return PROCESS_RECORD_RETURN_FALSE;
 
-         case SEL_WRD:
-            if (record->event.pressed) {
-                if (isMacOS) {
-                  tap_code16(A(KC_LEFT));
-                  tap_code16(A(S(KC_RIGHT)));
-                } else {
-                    tap_code16(C(KC_LEFT));
-                    tap_code16(C(S(KC_RIGHT)));
-                }
-            return PROCESS_RECORD_RETURN_FALSE;
-            }
-
-         case SEL_LIN:
-            if (record->event.pressed) {
-                if (isMacOS) {
-                  tap_code16(G(KC_LEFT));
-                  tap_code16(G(S(KC_RIGHT)));
-                } else {
-                    tap_code16(KC_HOME);
-                    tap_code16(S(KC_END));
-                }
-            return PROCESS_RECORD_RETURN_FALSE;
-            }
-
          case SM_SWIT: if (record->event.pressed) {
               layer_on(_APPSWITCH);
               register_mods(MOD_MASK_GUI);
@@ -163,6 +130,32 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
             return PROCESS_RECORD_RETURN_FALSE;
             break;
 
+        case XCASE:
+            if (record->event.pressed) {
+                if (isCtrl || host_keyboard_led_state().caps_lock) {
+                    tap_code16(KC_CAPS);
+                    dprintln("caps_lock");
+                    return PROCESS_RECORD_RETURN_FALSE;
+                }
+
+                if (isAlt) {
+                    caps_word_on();
+                    dprintln("ALT caps_word_on");
+                    return PROCESS_RECORD_RETURN_FALSE;
+                }
+
+                if (isShift) {
+                    caps_word_on();
+                    dprintln("caps_word_on");
+                }
+
+                enable_xcase();
+                dprintln("enable_xcase");
+                return PROCESS_RECORD_RETURN_FALSE;
+            }
+            return PROCESS_RECORD_RETURN_FALSE;
+        break;
+
         case SM_ESC:
             if (record->event.pressed) {
                 smart_escape();
@@ -170,48 +163,12 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
             return PROCESS_RECORD_RETURN_FALSE;
         break;
 
-        case TG_OS:
-            if (record->event.pressed) {
-                switch (user_config.system.os) {
-
-                    case MACOS:
-                        user_config.system.os = WINDOWS;
-                        SEND_STRING("win");
-                        eeconfig_update_user_datablock(&user_config, 0, sizeof(user_config));
-                        break;
-
-                    case WINDOWS:
-                        user_config.system.os = LINUX;
-                        SEND_STRING("lin");
-                        eeconfig_update_user_datablock(&user_config, 0, sizeof(user_config));
-                        break;
-
-                    case LINUX:
-                        user_config.system.os = MACOS;
-                        SEND_STRING("mac");
-                        eeconfig_update_user_datablock(&user_config, 0, sizeof(user_config));
-                        break;
-
-                }
-            return PROCESS_RECORD_RETURN_FALSE;
-            }
-
         case ADJ_LYR:
             if (record->event.pressed) {
                 layer_on(_ADJUST);
                 return PROCESS_RECORD_RETURN_FALSE;
             }
         return PROCESS_RECORD_RETURN_TRUE;
-
-    case MEH_ESC:
-        if (record->event.pressed) {
-            if (record->tap.count > 0) {
-                smart_escape();
-                return PROCESS_RECORD_RETURN_FALSE;
-            }
-        return PROCESS_RECORD_CONTINUE;
-        }
-    break;
 
         case ADJ_EXT:
             if (record->event.pressed) {
@@ -248,15 +205,6 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
             return PROCESS_RECORD_RETURN_FALSE;
             break;
 
-        case M_ARROW:
-            if (record->event.pressed) {
-                tap_code16(KC_EQL);
-                tap_code16(S(KC_DOT));
-                return PROCESS_RECORD_RETURN_FALSE;
-            }
-            return PROCESS_RECORD_RETURN_FALSE;
-            break;
-
         case RGB_SLD:
             if (record->event.pressed) {
                     rgb_matrix_mode_noeeprom(RGB_MATRIX_SOLID_COLOR);
@@ -273,63 +221,12 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
             return PROCESS_RECORD_RETURN_FALSE;
         break;
 
-        case UNDO:
-            if (record->event.pressed) {
-                if (isMacOS) {
-                    tap_code16(G(KC_Z));
-                } else {
-                    tap_code16(C(KC_Z));
-                }
-                return PROCESS_RECORD_RETURN_FALSE;
-            }
-            return PROCESS_RECORD_RETURN_FALSE;
-
-        case REDO:
-            if (record->event.pressed) {
-                if (isMacOS) {
-                    tap_code16(G(S(KC_Z)));
-                } else {
-                    tap_code16(C(S(KC_Z)));
-                }
-                return PROCESS_RECORD_RETURN_FALSE;
-            }
-            return PROCESS_RECORD_RETURN_FALSE;
-
         case HTTPS:
             if (record->event.pressed) {
                 send_string_with_delay("https://", MACRO_TIMER);
                 return PROCESS_RECORD_RETURN_FALSE;
             }
             return PROCESS_RECORD_RETURN_FALSE;
-
-        case SM_BRK:
-            if (record->event.pressed) {
-                tap_code16(KC_ENT);
-                tap_code16(S(KC_GRV));
-                tap_code16(KC_DOT);
-                return PROCESS_RECORD_RETURN_FALSE;
-            }
-            return PROCESS_RECORD_RETURN_FALSE;
-
-        case SFT_TUP:
-            if (record->event.pressed) {
-                if (record->tap.count > 0) {
-                    tap_code16(A(KC_UP));
-                return PROCESS_RECORD_RETURN_FALSE;
-                }
-            return PROCESS_RECORD_CONTINUE;
-            }
-            break;
-
-        case GUI_TDN:
-            if (record->event.pressed) {
-                if (record->tap.count > 0) {
-                    tap_code16(A(KC_DOWN));
-                return PROCESS_RECORD_RETURN_FALSE;
-                }
-            return PROCESS_RECORD_CONTINUE;
-            }
-            break;
 
         case MEH_LDR:
             if (record->event.pressed) {
@@ -342,44 +239,16 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
             break;
 
         case CTL_AT:
-            if (record->event.pressed) {
-                if (record->tap.count > 0) {
-                    tap_code16(KC_AT);
-                return PROCESS_RECORD_RETURN_FALSE;
-                }
-            return PROCESS_RECORD_CONTINUE;
-            }
-            break;
+            return tap_symbol(record, KC_AT);
 
         case ALT_BSL:
-            if (record->event.pressed) {
-                if (record->tap.count > 0) {
-                    tap_code16(KC_BSLS);
-                return PROCESS_RECORD_RETURN_FALSE;
-                }
-            return PROCESS_RECORD_CONTINUE;
-            }
-            break;
+            return tap_symbol(record, KC_BSLS);
 
         case SFT_LPR:
-            if (record->event.pressed) {
-                if (record->tap.count > 0) {
-                    tap_code16(KC_LPRN);
-                return PROCESS_RECORD_RETURN_FALSE;
-                }
-            return PROCESS_RECORD_CONTINUE;
-            }
-            break;
+            return tap_symbol(record, KC_LPRN);
 
         case GUI_RPR:
-            if (record->event.pressed) {
-                if (record->tap.count > 0) {
-                    tap_code16(KC_RPRN);
-                return PROCESS_RECORD_RETURN_FALSE;
-                }
-            return PROCESS_RECORD_CONTINUE;
-            }
-            break;
+            return tap_symbol(record, KC_RPRN);
 
         case GH_PR:
             if (record->event.pressed) {

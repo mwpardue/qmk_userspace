@@ -8,71 +8,28 @@
 uint16_t get_tapping_term_result(uint16_t keycode) {
     switch (keycode) {
         case LOL_THM:
-        case LOR_THM:
         case LIL_THM:
-        case CLIL_THM:
-        case GLIL_THM:
-        case GLOL_THM:
-        case SLOL_THM:
-        case SLOR_THM:
             return g_tapping_term + 40;
         case OSMLSFT:
-        case OSMRSFT:
         case OSMLCTL:
-        case OSMRCTL:
         case OSMLALT:
-        case OSMRALT:
         case OSMLGUI:
-        case OSMRGUI:
         case TD_PAST:
         case TD_COPY:
         case TD_SSFL:
         case TD_SNIP:
         case LIR_THM:
-        case CLOL_THM:
-        case CLIR_THM:
-        case CLOR_THM:
-        case MEH_ESC:
-        case MEH_XCS:
         case MEH_LDR:
-        case MEH_TAB:
-        case MEH_QUO:
-        case MEH_Z:
-        case MEH_QUE:
-        case SFT_XCS:
-        case SFT_BSL:
-        case VIM_ESC:
-        case VIM_BSL:
-        case NUM_ESC:
-        case APP_ESC:
-        case APP_TAB:
-        case APP_MIN:
-        case HYP_TAB:
-        case HYP_QUO:
-        case VIM_TAB:
-        case VIM_QUO:
-        case VIM_DOT:
         case VIM_X:
-        case CTL_X:
-        case CTL_DOT:
-        case SFT_TUP:
-        case GUI_TDN:
-        case CTL_BAK:
-        case ALT_FWD:
-        case MEH_RET:
         case CTL_AT:
         case ALT_BSL:
         case SFT_LPR:
         case GUI_RPR:
-        case GUI_XCS:
         case GUI_BSL:
-        case CTL_ESC:
         case CTL_QUO:
         case CA_TAB:
           return g_tapping_term + 100;
         case LHM_A:
-        case LSM_D:
-        case RSM_K:
         case LQM_S:
         case LHM_F:
         case LCM_R:
@@ -86,18 +43,10 @@ uint16_t get_tapping_term_result(uint16_t keycode) {
         case RHM_K:
         case LHM_D:
         case CA_Z:
-        case CA_SLSH:
-        case ALT_SLS:
         case CA_DOT:
         case CA_X:
-        case CA_ESC:
         case CA_QUOT:
-        case SFT_ESC:
-        case SFT_QUO:
           return user_config.tapping_term.modtap;
-        case LSM_A:
-        case RSM_SCN:
-        case SFT_BSP:
         case SFT_Z:
             return user_config.tapping_term.shift;
         default:
@@ -108,14 +57,11 @@ uint16_t get_tapping_term_result(uint16_t keycode) {
 uint16_t get_quick_tap_term_result(uint16_t keycode) {
     switch (keycode) {
         case LHM_A:
-        case LSM_D:
-        case RSM_K:
         case LQM_S:
         case LHM_F:
         case RHM_SCN:
         case LOL_THM:
         case LIR_THM:
-        case LOR_THM:
             return 0;
     }
     switch (keycode) {
@@ -123,13 +69,9 @@ uint16_t get_quick_tap_term_result(uint16_t keycode) {
         case QK_LAYER_TAP...QK_LAYER_TAP_MAX:
         case QK_MOMENTARY...QK_MOMENTARY_MAX:
         case OSMLSFT:
-        case OSMRSFT:
         case OSMLCTL:
-        case OSMRCTL:
         case OSMLALT:
-        case OSMRALT:
         case OSMLGUI:
-        case OSMRGUI:
             return 175;
         default:
             return 0;
@@ -139,17 +81,7 @@ uint16_t get_quick_tap_term_result(uint16_t keycode) {
 bool get_hold_on_other_key_press_result(uint16_t keycode) {
     switch (keycode) {
         case LOL_THM:
-        case LOR_THM:
-        case CLOR_THM:
-        case CLOL_THM:
-        case SLOR_THM:
-        case SLOL_THM:
-        case SFT_XCS:
-        case SFT_BSL:
-        case SFT_ESC:
-        case SFT_BSP:
         case SFT_Z:
-        case NUM_ESC:
             // Immediately select the hold action when another key is pressed.
             return true;
         default:
@@ -160,27 +92,16 @@ bool get_hold_on_other_key_press_result(uint16_t keycode) {
 bool get_permissive_hold_result(uint16_t keycode) {
     switch (keycode) {
         case LHM_A:
-        case LSM_D:
-        case RSM_K:
         case LHM_F:
         case RHM_J:
         case RHM_L:
         case RHM_SCN:
         case LQM_S:
-        case NUM_Z:
         case LHM_D:
         case RHM_K:
-        case LSM_A:
-        case RSM_SCN:
         case SFT_QUE:
-        case MEH_Z:
-        case MEH_QUE:
-        case SFT_ESC:
-        case SFT_QUO:
         case CA_Z:
-        case CA_SLSH:
         case CA_QUOT:
-        case CA_ESC:
             // Immediately select the hold action when another key is tapped.
             return true;
         default:
@@ -249,18 +170,10 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_
 
             case LCM_S:
             case RCM_E:
-            case SFT_QUO:
                 dprintln("get_tap_flow triggered, shift gqt case");
                 return user_config.tapping_term.shift_gqt;
 
-            case LSM_A:
-            case RSM_SCN:
-            case NUM_Z:
-            case CLIL_THM:
-            case GLIL_THM:
-            case VIM_DOT:
             case RHM_SCN:
-            case CA_ESC:
             case CA_QUOT:
                 return 1;
 

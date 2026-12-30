@@ -7,7 +7,7 @@
 user_config_t user_config;
 hid_light_t   hid_light;
 
-bool capslock_state = false;
+user_runtime_state_t user_runtime_state;
 extern bool is_launching;
 
 uint32_t eeconfig_update_user_datablock_handler(const void *data, uint8_t offset, uint8_t size) {
@@ -28,13 +28,6 @@ void keyboard_post_init_user(void) {
     dprintln("keyboard_post_init_user");
     if (!eeconfig_is_user_datablock_valid()) { eeconfig_init_user(); }
     g_tapping_term = user_config.tapping_term.base;
-
-}
-
-void suspend_power_down_user(void) {
-}
-
-void suspend_wakeup_init_user(void) {
 }
 
 bool layer_lock_set_user(layer_state_t locked_layers) {
@@ -54,26 +47,19 @@ bool layer_lock_set_user(layer_state_t locked_layers) {
     return true;
 }
 
-__attribute__((weak)) void eeconfig_init_keymap(void) {}
-void                       eeconfig_init_user(void) {
+void eeconfig_init_user(void) {
     memset(&user_config, 0, sizeof(user_config_t));
     user_config.system.os = MACOS;
     #define X(name, def) user_config.tapping_term.name = (def);
     TAPPING_TERMS(X)
     #undef X
-    eeconfig_init_keymap();
     eeconfig_update_user_datablock_handler(&user_config, 0, sizeof(user_config));
-}
-
-__attribute__ ((weak)) void matrix_scan_keymap(void) {
 }
 
 void matrix_scan_user(void) {
 #ifdef BOARD_LOCK_ENABLE
     board_lock_task();
 #endif
-
-    matrix_scan_keymap();
 }
 
 // Process record
@@ -171,18 +157,6 @@ dlog_record(keycode, record);
     };
 #endif
 
-#ifdef SMART_THUMB_KEYS_ENABLE
-  // Process smart thumb keys
-  switch (process_smart_thumb_keys(keycode, record)) {
-    case PROCESS_RECORD_RETURN_TRUE:
-      return true;
-    case PROCESS_RECORD_RETURN_FALSE:
-      return false;
-    default:
-      break;
-  };
-#endif
-
 #ifdef SHORTCUTS_ENABLE
     // Process custom_shortcuts
     switch (process_custom_shortcuts(keycode, record)) {
@@ -198,30 +172,6 @@ dlog_record(keycode, record);
 #ifdef SECRETS_ENABLE
     // Process secrets
      switch (process_secrets(keycode, record)) {
-        case PROCESS_RECORD_RETURN_TRUE:
-            return true;
-        case PROCESS_RECORD_RETURN_FALSE:
-            return false;
-        default:
-            break;
-    };
-#endif
-
-#ifdef WINDOW_SWAPPER_ENABLE
-    // Process window swapper
-    switch (process_window_swapper(keycode, record)) {
-        case PROCESS_RECORD_RETURN_TRUE:
-            return true;
-        case PROCESS_RECORD_RETURN_FALSE:
-            return false;
-        default:
-            break;
-    };
-#endif
-
-#ifdef MACRO_ENABLE
-    // Process macros
-    switch (process_macros(keycode, record)) {
         case PROCESS_RECORD_RETURN_TRUE:
             return true;
         case PROCESS_RECORD_RETURN_FALSE:
@@ -260,9 +210,6 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
 }
 #endif
 
-void housekeeping_task_keymap(void) {
-}
-
 #ifdef RAW_ENABLE
 static bool     hid_boot_pending = false;
 static uint16_t hid_boot_timer   = 0;
@@ -274,7 +221,6 @@ void housekeeping_task_user(void) {
         if (hid_boot_pending && timer_elapsed(hid_boot_timer) > 100) { reset_keyboard(); }
     #endif
         status_leds_task();
-        housekeeping_task_keymap();
 }
 
 #ifdef RAW_ENABLE

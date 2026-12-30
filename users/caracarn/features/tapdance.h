@@ -24,15 +24,13 @@ enum {
     TDCOPY,
     TDPASTE,
     SS_FULL,
-    SS_SNIP,
-    SS_SSEL
+    SS_SNIP
 };
 
 #define TD_COPY TD(TDCOPY)
 #define TD_PAST TD(TDPASTE)
 #define TD_SSFL TD(SS_FULL)
 #define TD_SNIP TD(SS_SNIP)
-#define TD_SSEL TD(SS_SSEL)
 
 td_state_t dance_state(tap_dance_state_t *state);
-tap_dance_action_t tap_dance_actions[5];
+tap_dance_action_t tap_dance_actions[4];

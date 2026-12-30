@@ -10,8 +10,6 @@
 #define EECONFIG_USER_DATA_SIZE 64
 #define EECONFIG_USER_DATA_VERSION 0x5603 // Bump when user_config_t changes.
 
-// Make it easier to work with tap hold
-
 #define FLOW_TAP_TERM 175
 
 #ifdef TAPHOLD_ENABLE
@@ -52,12 +50,6 @@
 
 #define MACRO_TIMER 10
 
-// Mouse key speed and acceleration.
-#ifdef MOUSEKEY_ENABLE
-    #define MK_3_SPEED
-#endif
-
 #ifdef LAYER_LOCK_ENABLE
     #define LAYER_LOCK_IDLE_TIMEOUT 60000
 #endif
-

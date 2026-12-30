@@ -2,12 +2,6 @@
 
 #include "combos.h"
 
-    #ifndef SHORTCUTS_ENABLE
-        bool should_send_ctrl(bool isWindowsOrLinux, bool isOneShotShift) {
-            return (isWindowsOrLinux && !isOneShotShift) || (!isWindowsOrLinux && isOneShotShift);
-        }
-    #endif
-
 bool get_combo_must_tap(uint16_t index, combo_t *combo) {
 
     uint16_t key;
@@ -43,7 +37,7 @@ uint8_t combo_ref_from_layer(uint8_t layer) {
     return layer;
 }
 
- process_record_result_t process_combos(uint16_t keycode, keyrecord_t *record) {
+process_record_result_t process_combos(uint16_t keycode, keyrecord_t *record) {
 
     switch (keycode) {
 
@@ -54,40 +48,7 @@ uint8_t combo_ref_from_layer(uint8_t layer) {
                     return PROCESS_RECORD_RETURN_FALSE;
             }
             break;
-
-        case SM_PAR:
-            if (record->event.pressed) {
-                tap_code16(KC_LPRN);
-                tap_code16(KC_RPRN);
-                tap_code16(KC_LEFT);
-            }
-            break;
-
-        case SM_CUR:
-            if (record->event.pressed) {
-                tap_code16(KC_LCBR);
-                tap_code16(KC_RCBR);
-                tap_code16(KC_LEFT);
-            }
-            break;
-
-        case SM_BRC:
-            if (record->event.pressed) {
-                tap_code16(KC_LBRC);
-                tap_code16(KC_RBRC);
-                tap_code16(KC_LEFT);
-            }
-            break;
-
-        case SM_ANG:
-            if (record->event.pressed) {
-                tap_code16(KC_LT);
-                tap_code16(KC_GT);
-                tap_code16(KC_LEFT);
-            }
-            break;
-
-}
+    }
 
     return PROCESS_RECORD_CONTINUE;
 }

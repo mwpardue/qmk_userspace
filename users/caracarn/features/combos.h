@@ -4,11 +4,6 @@
 #include "../definitions/keycodes.h"
 #include "tapdance.h"
 #include "process_record_result.h"
-#include "smart_thumb_keys.h"
 #include "secrets.h"
-
-    #ifndef SHORTCUTS_ENABLE
-        bool should_send_ctrl(bool isWindowsOrLinux, bool isOneShotShift);
-    #endif
 
 process_record_result_t process_combos(uint16_t keycode, keyrecord_t *record);

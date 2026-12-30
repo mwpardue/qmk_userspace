@@ -140,36 +140,9 @@ void td_screenshot_snippet(tap_dance_state_t *state, void *user_data) {
     }
 };
 
-void td_smart_select(tap_dance_state_t *state, void *user_data) {
-    tap_state.state = dance_state(state);
-    bool isMacOS = user_config.system.os == MACOS;
-    switch (tap_state.state) {
-        case TD_SINGLE_TAP:
-            if (isMacOS) {
-                tap_code16(A(KC_LEFT));
-                tap_code16(A(S(KC_RIGHT)));
-            } else {
-                tap_code16(C(KC_LEFT));
-                tap_code16(C(S(KC_RIGHT)));
-            }
-            break;
-        case TD_SINGLE_HOLD:
-            if (isMacOS) {
-                tap_code16(G(KC_LEFT));
-                tap_code16(G(S(KC_RIGHT)));
-            } else {
-                tap_code16(KC_HOME);
-                tap_code16(S(KC_END));
-            }
-            break;
-        default: break;
-    }
-};
-
 tap_dance_action_t tap_dance_actions[] = {
     [TDCOPY] = ACTION_TAP_DANCE_FN(td_copy),
     [TDPASTE] = ACTION_TAP_DANCE_FN(td_paste),
     [SS_FULL] = ACTION_TAP_DANCE_FN(td_screenshot_full),
     [SS_SNIP] = ACTION_TAP_DANCE_FN(td_screenshot_snippet),
-    [SS_SSEL] = ACTION_TAP_DANCE_FN(td_smart_select),
 };

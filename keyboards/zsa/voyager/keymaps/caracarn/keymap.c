@@ -21,17 +21,8 @@ const custom_shift_key_t custom_shift_keys[] = {
   {SM_GRV,  KC_GRV},
 };
 const key_override_t delete_key_override = ko_make_basic(MOD_MASK_SHIFT, KC_BSPC, KC_DEL);
-const key_override_t alternate_delete_key_override = {
-    .trigger_mods               = MOD_MASK_SHIFT,                       //
-    .layers                     = ~0,                                          //
-    .suppressed_mods            = MOD_BIT(KC_RSFT),                       //
-    .options                    = ko_option_no_unregister_on_other_key_down,                 //
-    .trigger                    = SFT_BSP,                                                     //
-    .replacement                = KC_DEL,                                                     //
-    .enabled                    = NULL};
 const key_override_t *key_overrides[] = {
-	&delete_key_override,
-    &alternate_delete_key_override
+	&delete_key_override
 };
 
 bool terminate_case_modes(uint16_t keycode, const keyrecord_t *record) {
@@ -60,10 +51,6 @@ bool terminate_case_modes(uint16_t keycode, const keyrecord_t *record) {
             case LHM_D:
             case RHM_K:
             case SM_ESC:
-            case SLOR_THM:
-            case SLOL_THM:
-            case CLOR_THM:
-            case CLOL_THM:
             case LIL_THM:
             case LIR_THM:
             dprintln("terminate_case_modes");
@@ -258,4 +245,3 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
                                                         _______, _______,         _______, _______
 )
 };
-

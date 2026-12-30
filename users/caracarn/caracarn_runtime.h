@@ -1,22 +1,8 @@
 #pragma once
 
-#include <quantum/color.h>
-
-typedef struct PACKED {
-    hsv_t primary;
-    hsv_t secondary;
-} dual_hsv_t;
-
 typedef union {
     uint32_t raw;
     struct {
-    // #ifdef COMMUNITY_MODULE_CASE_MODES_ENABLE
-        uint8_t xcase_state :8;
-        uint16_t llocked :8;
-        bool debug_enabled :1;
-        bool caps_word_on :1;
-    // #endif // COMMUNITY_MODULE_CASE_MODES_ENABLE
-        bool write_to_eeprom :1;
         bool dyn_recording :1;
         bool secrets_typing :1;
     } kb;
@@ -66,5 +52,3 @@ typedef enum {
     WINDOWS,
     LINUX
 } os_t;
-
-extern os_t os;
