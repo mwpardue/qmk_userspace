@@ -30,7 +30,7 @@ uint16_t get_tapping_term_result(uint16_t keycode) {
         case CA_TAB:
           return g_tapping_term + 100;
         case LHM_A:
-        case LQM_S:
+        case LHM_S:
         case LHM_F:
         case LCM_R:
         case LCM_T:
@@ -57,7 +57,7 @@ uint16_t get_tapping_term_result(uint16_t keycode) {
 uint16_t get_quick_tap_term_result(uint16_t keycode) {
     switch (keycode) {
         case LHM_A:
-        case LQM_S:
+        case LHM_S:
         case LHM_F:
         case RHM_SCN:
         case OL_THM:
@@ -96,7 +96,7 @@ bool get_permissive_hold_result(uint16_t keycode) {
         case RHM_J:
         case RHM_L:
         case RHM_SCN:
-        case LQM_S:
+        case LHM_S:
         case LHM_D:
         case RHM_K:
         case SFT_QUE:
@@ -149,7 +149,7 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_
 
             case IR_THM:
                 dprintln("get_tap_flow triggered, IR_THM case");
-                if  (prev_keycode == LQM_S || prev_keycode == LHM_F) {
+                if  (prev_keycode == LHM_S || prev_keycode == LHM_F) {
                     dprintln("returning gqt for IR_THM case");
                     return user_config.tapping_term.gqt;
                 } else {
@@ -158,7 +158,7 @@ uint16_t get_flow_tap_term(uint16_t keycode, keyrecord_t* record, uint16_t prev_
                 }
 
             case LHM_A:
-            case LQM_S:
+            case LHM_S:
             case LHM_F:
             case LCM_R:
             case LCM_T:
@@ -194,7 +194,7 @@ bool get_chordal_hold(uint16_t tap_hold_keycode, keyrecord_t* tap_hold_record,
                 return true;
             }
             break;
-        case LQM_S:
+        case LHM_S:
             // Fast "s " rolls nest Space inside S; settle as a tap, never Alt+Space.
             if (other_keycode == IR_THM) {
                 return false;

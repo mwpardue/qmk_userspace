@@ -87,7 +87,7 @@ enum combos {
 };
 
 const uint16_t PROGMEM capsword_combo[]     = {LHM_D,       RHM_K,                        COMBO_END};
-const uint16_t PROGMEM mtlogin2_combo[]     = {IL_THM,      LQM_S,     LHM_D,             COMBO_END};
+const uint16_t PROGMEM mtlogin2_combo[]     = {IL_THM,      LHM_S,     LHM_D,             COMBO_END};
 const uint16_t PROGMEM mprev_combo[]        = {KC_X,        KC_C,                         COMBO_END};
 const uint16_t PROGMEM play_combo[]         = {KC_X,        KC_C,      KC_V,              COMBO_END};
 const uint16_t PROGMEM mnext_combo[]        = {KC_C,        KC_V,                         COMBO_END};
@@ -145,7 +145,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 [_BASE] = LAYOUT(
   SM_ESC,  KC_1,   KC_2,    KC_3,    KC_4,    KC_5,                                                KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_EQL,
   KC_GRV,  KC_Q,   KC_W,    KC_E,    KC_R,    KC_T,                                                KC_Y,    KC_U,    KC_I,    KC_O,    KC_P,    KC_MINS,
-  CA_TAB,  LHM_A,  LQM_S,   LHM_D,   LHM_F,   KC_G,                                                KC_H,    RHM_J,   RHM_K,   RHM_L,   RHM_SCN, CA_QUOT,
+  CA_TAB,  LHM_A,  LHM_S,   LHM_D,   LHM_F,   KC_G,                                                KC_H,    RHM_J,   RHM_K,   RHM_L,   RHM_SCN, CA_QUOT,
   MEH_LDR, SFT_Z,  KC_X,    KC_C,    KC_V,    KC_B,                                                KC_N,    KC_M,    KC_COMM, KC_DOT,  SFT_QUE, MEH_BSL,
                                                        IL_THM,    OL_THM,           OR_THM,  IR_THM
                                                     // NAV/BSPC  NUM/ENTER         VIM/ENTER SYM/SPACE
@@ -193,7 +193,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   _______, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
   _______, KC_GRV,  KC_TILD, KC_LCBR, KC_RCBR, TIPS,                                                KC_EQL,  KC_7,    KC_8,    KC_9,    GH_IS,   GH_PR,
   _______, CTL_AT,  ALT_BSL, SFT_LPR, GUI_RPR, HTTPS,                                               KC_MINS, KC_4,    KC_5,    KC_6,    KC_DOT,  KC_COLN,
-  QK_LLCK, _______, OS_LCA,  KC_LBRC, KC_RBRC, _______,                                             KC_HASH, KC_1,    KC_2,    KC_3,    KC_SLSH, KC_BSLS,
+  QK_LLCK, KC_LT,   KC_GT,   KC_LBRC, KC_RBRC, _______,                                             KC_HASH, KC_1,    KC_2,    KC_3,    KC_SLSH, KC_BSLS,
                                                         _______, _______,       _______,  KC_0
 ),
 
@@ -201,7 +201,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   KC_F12,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,                                               KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
   _______, KC_GRV,  KC_TILD, KC_LCBR, KC_RCBR, TIPS,                                                _______, KC_AMPR, KC_ASTR, KC_LPRN, _______, _______,
   XCASE,   KC_AT,   KC_BSLS, KC_LPRN, KC_RPRN, HTTPS,                                               KC_MINS, KC_DLR,  KC_PERC, KC_CIRC, KC_COLN, KC_DQUO,
-  QK_LLCK, _______, _______, KC_LBRC, KC_RBRC, KC_PIPE,                                             KC_EQL,  KC_EXLM, KC_AT,   KC_HASH, _______, SM_ANON,
+  QK_LLCK, KC_LT,   KC_GT,   KC_LBRC, KC_RBRC, KC_PIPE,                                             KC_EQL,  KC_EXLM, KC_AT,   KC_HASH, _______, SM_ANON,
                                                         KC_SPC, _______,         _______, _______
 ),
 
@@ -227,21 +227,5 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
   _______, _______, _______, DB_TOGG, _______, _______,                                             RM_PREV, RM_HUED, RM_SATD, RM_VALD, RM_SPDD, _______,
   _______, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
                                                         KC_DEL,  _______,         _______, _______
-),
-
-[_APPSWITCH] = LAYOUT(
-  _______, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
-  _______, _______, _______, _______, _______, _______,                                             _______, KC_F7,   KC_F8,   KC_F9,   KC_F10,  _______,
-  _______, _______, KC_MPRV, KC_MPLY, KC_MNXT, _______,                                             CAD,     KC_F4,   KC_F5,   KC_F6,   KC_F11,  _______,
-  _______, _______, _______, _______, _______, _______,                                             _______, KC_F1,   KC_F2,   KC_F3,   KC_F12,  _______,
-                                                        _______, _______,        _______, _______
-),
-
-[_ADJUST] = LAYOUT( \
-  ADJ_EXT, _______, _______, _______, _______, _______,                                             _______, _______, _______, _______, _______, _______,
-  TOBAS,   TOBAS,   _______, EE_CLR,  QK_RBT,  _______,                                             _______, _______,  _______,  _______, _______, _______,  \
-  TB_MENU, _______, _______, _______, _______, _______,                                             MENU_AD, MENU_MD,  MENU_MU,  MENU_AU, _______, _______,\
-  _______, _______, _______, _______, _______, _______,                                             _______, _______,  _______,  _______, _______, _______,\
-                                                        _______, _______,         _______, _______
 )
 };

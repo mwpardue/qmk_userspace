@@ -10,7 +10,5 @@ typedef enum {
   _NUMPAD,
   _SYMBOL,
   _VIM,
-  _FUNCTION,
-  _APPSWITCH,
-  _ADJUST
+  _FUNCTION
 } layers_t;

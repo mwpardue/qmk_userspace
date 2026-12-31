@@ -45,9 +45,8 @@ void smart_escape(void) {
         clear_locked_and_oneshot_mods();
         super_leader_cancel();
         return;
-    } else if (IS_LAYER_ON(_FUNCTION) || IS_LAYER_ON(_ADJUST) || IS_LAYER_ON(_HEX)) {
+    } else if (IS_LAYER_ON(_FUNCTION) || IS_LAYER_ON(_HEX)) {
         layer_off(_FUNCTION);
-        layer_off(_ADJUST);
         layer_off(_HEX);
         dprintln("SM_ESC function/adjust layer off");
         return;
@@ -131,17 +130,6 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
             }
             return PROCESS_RECORD_RETURN_FALSE;
 
-         case SM_SWIT: if (record->event.pressed) {
-              layer_on(_APPSWITCH);
-              register_mods(MOD_MASK_GUI);
-              tap_code16(KC_TAB);
-            } else {
-              layer_off(_APPSWITCH);
-              unregister_mods(MOD_MASK_GUI);
-              }
-            return PROCESS_RECORD_RETURN_FALSE;
-            break;
-
         case XCASE:
             if (record->event.pressed) {
                 if (isCtrl || host_keyboard_led_state().caps_lock) {
@@ -186,20 +174,6 @@ process_record_result_t process_custom_shortcuts(uint16_t keycode, keyrecord_t *
         case TG_LIN:
             if (record->event.pressed) { set_os(LINUX); }
             return PROCESS_RECORD_RETURN_FALSE;
-
-        case ADJ_LYR:
-            if (record->event.pressed) {
-                layer_on(_ADJUST);
-                return PROCESS_RECORD_RETURN_FALSE;
-            }
-        return PROCESS_RECORD_RETURN_TRUE;
-
-        case ADJ_EXT:
-            if (record->event.pressed) {
-                layer_off(_ADJUST);
-                return PROCESS_RECORD_RETURN_FALSE;
-            }
-        return PROCESS_RECORD_RETURN_TRUE;
 
         case TIPS:
             if(record->event.pressed) {

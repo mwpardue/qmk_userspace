@@ -32,8 +32,7 @@ enum {
 
 #ifdef SHORTCUTS_ENABLE
     DF_LAYR, DF_LYR1, DF_LYR2, DF_LYR3, DF_LYR4,
-    SM_ESC, SM_SWIT, ADJ_LYR, ADJ_EXT,
-    TG_MAC, TG_WIN, TG_LIN,
+    SM_ESC, ADJ_LYR, ADJ_EXT, TG_MAC, TG_WIN, TG_LIN,
     TIPS, SM_ANON, M_EXIT, HTTPS, GH_PR, GH_IS,
 #endif
 
@@ -71,7 +70,7 @@ enum {
 
 // Left Hand
 #define LHM_A LCTL_T(KC_A)
-#define LQM_S LALT_T(KC_S)
+#define LHM_S LALT_T(KC_S)
 #define LHM_D LSFT_T(KC_D)
 #define LHM_F LGUI_T(KC_F)
 #define LCM_R LALT_T(KC_R)
