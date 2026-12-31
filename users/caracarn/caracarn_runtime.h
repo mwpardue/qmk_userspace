@@ -10,15 +10,6 @@ typedef union {
 
 extern user_runtime_state_t user_runtime_state;
 
-// Whole-board tint set by the host over HID, e.g. for skhd modes. Never saved.
-typedef struct {
-    bool    on;
-    uint8_t hue;
-    uint8_t sat;
-} hid_light_t;
-
-extern hid_light_t hid_light;
-
 // Describe each term in INFO in tools/voyterm. All in ms, except auto_lock in minutes.
 //    field        default
 #define TAPPING_TERMS(X)                  \

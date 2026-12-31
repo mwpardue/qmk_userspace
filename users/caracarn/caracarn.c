@@ -5,7 +5,6 @@
 #include "caracarn_runtime.h"
 
 user_config_t user_config;
-hid_light_t   hid_light;
 
 user_runtime_state_t user_runtime_state;
 extern bool is_launching;
@@ -215,147 +214,9 @@ uint16_t get_tapping_term(uint16_t keycode, keyrecord_t *record) {
 }
 #endif
 
-#ifdef RAW_ENABLE
-static bool     hid_boot_pending = false;
-static uint16_t hid_boot_timer   = 0;
-#endif
-
 void housekeeping_task_user(void) {
-    #ifdef RAW_ENABLE
-        // Give the HID reply time to reach the host first.
-        if (hid_boot_pending && timer_elapsed(hid_boot_timer) > 100) { reset_keyboard(); }
-    #endif
-        status_leds_task();
-}
-
 #ifdef RAW_ENABLE
-#include "raw_hid.h"
-
-// Commands for tools/voyterm. Anything on the host can send these, so never expose secrets here.
-enum { HID_TERM_GET = 1, HID_TERM_SET, HID_SAVE, HID_TERM_RESET, HID_RGB_GET, HID_RGB_SET, HID_RGB_NAME, HID_BOOT, HID_LIGHT };
-enum { HID_RGB_POWER, HID_RGB_EFFECT, HID_RGB_HUE, HID_RGB_SAT, HID_RGB_VAL, HID_RGB_SPEED };
-#define HID_MAGIC 0x54
-#define HID_REPORT_SIZE 32
-#define HID_BOOT_KEY 0xB007
-#define TERM_MAX 500
-
-static const char *const term_names[] = {
-    #define X(name, def) #name,
-    TAPPING_TERMS(X)
-    #undef X
-};
-static const uint16_t term_defaults[] = {
-    #define X(name, def) (def),
-    TAPPING_TERMS(X)
-    #undef X
-};
-
-// Reply: value, default, count, name
-static bool hid_terms(uint8_t command, uint8_t i, uint16_t value, uint8_t *reply) {
-    if (i >= ARRAY_SIZE(term_names)) { return false; }
-    uint16_t *terms = (uint16_t *)&user_config.tapping_term;
-    if (command == HID_TERM_SET && value <= TERM_MAX) { terms[i] = value; }
-    if (command == HID_TERM_RESET) { terms[i] = term_defaults[i]; }
-    g_tapping_term = user_config.tapping_term.base;
-
-    reply[3] = terms[i] & 0xFF;
-    reply[4] = terms[i] >> 8;
-    reply[5] = term_defaults[i] & 0xFF;
-    reply[6] = term_defaults[i] >> 8;
-    reply[7] = ARRAY_SIZE(term_names);
-    strncpy((char *)&reply[8], term_names[i], HID_REPORT_SIZE - 9);
-    return true;
-}
-
-static bool hid_rgb_power(bool on) {
-    rgb_matrix_set_flags_noeeprom(LED_FLAG_ALL);
-    if (on) {
-        rgb_matrix_enable_noeeprom();
-    } else {
-        rgb_matrix_disable_noeeprom();
-    }
-    return true;
-}
-
-static bool hid_rgb_field(uint8_t field, uint8_t value) {
-    hsv_t hsv = rgb_matrix_get_hsv();
-    switch (field) {
-        case HID_RGB_EFFECT:
-            if (value < 1 || value >= RGB_MATRIX_EFFECT_MAX) { return false; }
-            rgb_matrix_mode_noeeprom(value);
-            return true;
-        case HID_RGB_HUE: rgb_matrix_sethsv_noeeprom(value, hsv.s, hsv.v); return true;
-        case HID_RGB_SAT: rgb_matrix_sethsv_noeeprom(hsv.h, value, hsv.v); return true;
-        case HID_RGB_VAL: rgb_matrix_sethsv_noeeprom(hsv.h, hsv.s, value); return true;
-        case HID_RGB_SPEED: rgb_matrix_set_speed_noeeprom(value); return true;
-    }
-    return false;
-}
-
-static bool hid_rgb_set(uint8_t field, uint16_t value) {
-    if (value > UINT8_MAX) { return false; }
-    if (field == HID_RGB_POWER) { return hid_rgb_power(value); }
-    // QMK ignores changes while RGB is off.
-    bool enabled             = rgb_matrix_config.enable;
-    rgb_matrix_config.enable = true;
-    bool ok                  = hid_rgb_field(field, value);
-    rgb_matrix_config.enable = enabled;
-    return ok;
-}
-
-// Reply: power, effect, hue, sat, val, speed, effect count
-static void hid_rgb_state(uint8_t *reply) {
-    hsv_t hsv = rgb_matrix_get_hsv();
-    reply[3]  = rgb_matrix_is_enabled() && rgb_matrix_get_flags() != LED_FLAG_NONE;
-    reply[4]  = rgb_matrix_get_mode();
-    reply[5]  = hsv.h;
-    reply[6]  = hsv.s;
-    reply[7]  = hsv.v;
-    reply[8]  = rgb_matrix_get_speed();
-    reply[9]  = RGB_MATRIX_EFFECT_MAX;
-}
-
-// Request: magic, command, index, value (little endian). Bad requests get no reply.
-void raw_hid_receive(uint8_t *data, uint8_t length) {
-    if (data[0] != HID_MAGIC) { return; }
-    uint8_t  command           = data[1];
-    uint8_t  index             = data[2];
-    uint16_t value             = data[3] | (data[4] << 8);
-    uint8_t  reply[HID_REPORT_SIZE] = {HID_MAGIC, command, index};
-
-    switch (command) {
-        case HID_TERM_GET:
-        case HID_TERM_SET:
-        case HID_TERM_RESET:
-            if (!hid_terms(command, index, value, reply)) { return; }
-            break;
-        case HID_SAVE:
-            eeconfig_update_user_datablock(&user_config, 0, sizeof(user_config));
-            // Any saving setter writes the whole RGB config.
-            rgb_matrix_set_speed(rgb_matrix_get_speed());
-            break;
-        case HID_RGB_SET:
-            if (!hid_rgb_set(index, value)) { return; }
-            hid_rgb_state(reply);
-            break;
-        case HID_RGB_GET:
-            hid_rgb_state(reply);
-            break;
-        case HID_RGB_NAME:
-            if (index < 1 || index >= RGB_MATRIX_EFFECT_MAX) { return; }
-            strncpy((char *)&reply[3], rgb_matrix_get_mode_name(index), HID_REPORT_SIZE - 4);
-            break;
-        case HID_LIGHT:
-            hid_light = (hid_light_t){.on = index, .hue = data[3], .sat = data[4]};
-            break;
-        case HID_BOOT:
-            if (value != HID_BOOT_KEY) { return; }
-            hid_boot_timer   = timer_read();
-            hid_boot_pending = true;
-            break;
-        default:
-            return;
-    }
-    raw_hid_send(reply, sizeof(reply));
-}
+    hid_task();
 #endif
+    status_leds_task();
+}

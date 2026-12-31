@@ -12,6 +12,12 @@ ifeq ($(strip $(BOARD_LOCK_ENABLE)), yes)
     OPT_DEFS += -DBOARD_LOCK_ENABLE
 endif
 
+RAW_ENABLE ?= no
+ifeq ($(strip $(RAW_ENABLE)), yes)
+    SRC += $(USER_PATH)/features/hid.c
+    SRC += $(USER_PATH)/features/hid_rgb.c
+endif
+
 COMBO_ENABLE ?= no
 ifeq ($(strip $(COMBO_ENABLE)), yes)
     SRC += $(USER_PATH)/features/combos.c

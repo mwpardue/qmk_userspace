@@ -37,6 +37,7 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
             return false;
         }
 
+#ifdef RAW_ENABLE
     // First, so layer, Caps Word and one-shot indicators still show on top.
     if (hid_light.on) {
         RGB rgb = hsv_to_rgb((HSV){hid_light.hue, hid_light.sat, rgb_matrix_get_val()});
@@ -44,6 +45,7 @@ bool rgb_matrix_indicators_advanced_user(uint8_t led_min, uint8_t led_max) {
             rgb_matrix_set_color(i, rgb.r, rgb.g, rgb.b);
         }
     }
+#endif
 
 #ifdef RGB_MATRIX_CUSTOM_ENABLED
 
